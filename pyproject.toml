@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinematic-heredity"
+version = "1.0.0"
+description = "Simulators, tests, analysis scripts, and paper source for Mind37's cross-simulator study of heredity and adaptation in kinematic self-replicators."
+requires-python = ">=3.11"
+dependencies = [
+  "jax>=0.4.30",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

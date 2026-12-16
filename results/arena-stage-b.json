@@ -1,0 +1,1049 @@
+{
+  "total_wall_s": 2398.8,
+  "setting": {
+    "cells": 40000,
+    "hatch_mass": 350,
+    "life": 200.0,
+    "death_scatter": 2.5,
+    "hatch_cap": true,
+    "pack": 6,
+    "dt": 0.016666666666666666,
+    "duration": 2000.0
+  },
+  "summary": {
+    "arms": {
+      "clone_w0": {
+        "h_speed": {
+          "mean": 0.0086,
+          "se": 0.0185,
+          "n": 4,
+          "vals": [
+            -0.0306,
+            0.0484,
+            -0.0141,
+            0.0308
+          ]
+        },
+        "h_color": {
+          "mean": -0.0667,
+          "se": 0.0451,
+          "n": 4,
+          "vals": [
+            -0.1361,
+            0.0013,
+            0.0206,
+            -0.1525
+          ]
+        },
+        "h_turn": {
+          "mean": 0.0068,
+          "se": 0.0317,
+          "n": 4,
+          "vals": [
+            0.0107,
+            0.0648,
+            -0.0823,
+            0.0339
+          ]
+        },
+        "h_speed_2h": {
+          "mean": 0.0296,
+          "se": 0.0472,
+          "n": 4,
+          "vals": [
+            -0.0334,
+            0.1702,
+            -0.0124,
+            -0.0061
+          ]
+        },
+        "h_color_2h": {
+          "mean": 0.0299,
+          "se": 0.055,
+          "n": 4,
+          "vals": [
+            -0.0238,
+            0.1197,
+            0.1228,
+            -0.0993
+          ]
+        },
+        "climb_speed": {
+          "mean": -0.936,
+          "se": 1.3729,
+          "n": 4,
+          "vals": [
+            -1.2582,
+            1.4974,
+            0.6883,
+            -4.6715
+          ]
+        },
+        "climb_color": {
+          "mean": -1.2717,
+          "se": 0.7516,
+          "n": 4,
+          "vals": [
+            -1.6459,
+            0.9124,
+            -2.5168,
+            -1.8365
+          ]
+        },
+        "births": {
+          "mean": 168.0,
+          "se": 8.0312,
+          "n": 4,
+          "vals": [
+            162.0,
+            181.0,
+            148.0,
+            181.0
+          ]
+        },
+        "pairs": {
+          "mean": 168.0,
+          "se": 8.0312,
+          "n": 4,
+          "vals": [
+            162.0,
+            181.0,
+            148.0,
+            181.0
+          ]
+        },
+        "parent_share": {
+          "mean": 1.0,
+          "se": 0.0,
+          "n": 4,
+          "vals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mean_bots_2h": {
+          "mean": 16.6,
+          "se": 0.4301,
+          "n": 4,
+          "vals": [
+            15.5,
+            17.5,
+            16.4,
+            17.0
+          ]
+        },
+        "late_speed": {
+          "mean": 58.4228,
+          "se": 1.0666,
+          "n": 4,
+          "vals": [
+            57.1613,
+            58.08,
+            61.5333,
+            56.9167
+          ]
+        },
+        "speed_sd_2h": {
+          "mean": 16.4901,
+          "se": 0.5635,
+          "n": 4,
+          "vals": [
+            15.1595,
+            17.7273,
+            17.039,
+            16.0348
+          ]
+        }
+      },
+      "clone_w1": {
+        "h_speed": {
+          "mean": 0.033,
+          "se": 0.0352,
+          "n": 4,
+          "vals": [
+            0.0321,
+            0.1209,
+            0.0304,
+            -0.0515
+          ]
+        },
+        "h_color": {
+          "mean": -0.1016,
+          "se": 0.0329,
+          "n": 4,
+          "vals": [
+            -0.1673,
+            -0.0821,
+            -0.0184,
+            -0.1385
+          ]
+        },
+        "h_turn": {
+          "mean": 0.0483,
+          "se": 0.0481,
+          "n": 4,
+          "vals": [
+            -0.0544,
+            0.0906,
+            -0.0039,
+            0.1609
+          ]
+        },
+        "h_speed_2h": {
+          "mean": 0.0263,
+          "se": 0.0778,
+          "n": 4,
+          "vals": [
+            0.1544,
+            0.1002,
+            0.0486,
+            -0.1981
+          ]
+        },
+        "h_color_2h": {
+          "mean": -0.1035,
+          "se": 0.0484,
+          "n": 4,
+          "vals": [
+            -0.228,
+            -0.0833,
+            0.007,
+            -0.1096
+          ]
+        },
+        "climb_speed": {
+          "mean": -0.9353,
+          "se": 1.5478,
+          "n": 4,
+          "vals": [
+            -3.4563,
+            2.9523,
+            -3.3996,
+            0.1625
+          ]
+        },
+        "climb_color": {
+          "mean": -1.5095,
+          "se": 0.9924,
+          "n": 4,
+          "vals": [
+            -2.6533,
+            1.368,
+            -1.7729,
+            -2.9797
+          ]
+        },
+        "births": {
+          "mean": 176.25,
+          "se": 7.3186,
+          "n": 4,
+          "vals": [
+            165.0,
+            197.0,
+            167.0,
+            176.0
+          ]
+        },
+        "pairs": {
+          "mean": 176.25,
+          "se": 7.3186,
+          "n": 4,
+          "vals": [
+            165.0,
+            197.0,
+            167.0,
+            176.0
+          ]
+        },
+        "parent_share": {
+          "mean": 1.0,
+          "se": 0.0,
+          "n": 4,
+          "vals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mean_bots_2h": {
+          "mean": 16.6,
+          "se": 1.1045,
+          "n": 4,
+          "vals": [
+            14.8,
+            19.8,
+            16.2,
+            15.6
+          ]
+        },
+        "late_speed": {
+          "mean": 60.7186,
+          "se": 2.802,
+          "n": 4,
+          "vals": [
+            56.8889,
+            64.7,
+            55.0,
+            66.2857
+          ]
+        },
+        "speed_sd_2h": {
+          "mean": 16.31,
+          "se": 0.4667,
+          "n": 4,
+          "vals": [
+            15.1618,
+            16.425,
+            16.2148,
+            17.4383
+          ]
+        }
+      },
+      "contact_0": {
+        "h_speed": {
+          "mean": -0.0196,
+          "se": 0.013,
+          "n": 4,
+          "vals": [
+            -0.009,
+            -0.0517,
+            0.0091,
+            -0.0268
+          ]
+        },
+        "h_color": {
+          "mean": 0.0127,
+          "se": 0.0049,
+          "n": 4,
+          "vals": [
+            0.0139,
+            0.0258,
+            0.0028,
+            0.0082
+          ]
+        },
+        "h_turn": {
+          "mean": 0.0126,
+          "se": 0.0342,
+          "n": 4,
+          "vals": [
+            0.0374,
+            0.0627,
+            -0.0885,
+            0.0387
+          ]
+        },
+        "h_speed_2h": {
+          "mean": -0.0481,
+          "se": 0.0365,
+          "n": 4,
+          "vals": [
+            -0.1123,
+            -0.1102,
+            0.0158,
+            0.0144
+          ]
+        },
+        "h_color_2h": {
+          "mean": 0.0243,
+          "se": 0.0733,
+          "n": 4,
+          "vals": [
+            -0.0978,
+            0.2245,
+            -0.0717,
+            0.0423
+          ]
+        },
+        "climb_speed": {
+          "mean": 0.6317,
+          "se": 0.5357,
+          "n": 4,
+          "vals": [
+            -0.307,
+            0.5173,
+            2.1568,
+            0.1596
+          ]
+        },
+        "climb_color": {
+          "mean": -0.8274,
+          "se": 0.926,
+          "n": 4,
+          "vals": [
+            -3.0232,
+            0.1395,
+            -1.5874,
+            1.1616
+          ]
+        },
+        "births": {
+          "mean": 194.25,
+          "se": 4.1307,
+          "n": 4,
+          "vals": [
+            196.0,
+            190.0,
+            186.0,
+            205.0
+          ]
+        },
+        "pairs": {
+          "mean": 194.25,
+          "se": 4.1307,
+          "n": 4,
+          "vals": [
+            196.0,
+            190.0,
+            186.0,
+            205.0
+          ]
+        },
+        "parent_share": {
+          "mean": 1.0,
+          "se": 0.0,
+          "n": 4,
+          "vals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mean_bots_2h": {
+          "mean": 19.175,
+          "se": 0.427,
+          "n": 4,
+          "vals": [
+            19.6,
+            17.9,
+            19.5,
+            19.7
+          ]
+        },
+        "late_speed": {
+          "mean": 129.6338,
+          "se": 1.1268,
+          "n": 4,
+          "vals": [
+            128.0,
+            127.5429,
+            130.7027,
+            132.2895
+          ]
+        },
+        "speed_sd_2h": {
+          "mean": 16.583,
+          "se": 0.4521,
+          "n": 4,
+          "vals": [
+            16.1156,
+            16.6235,
+            17.8312,
+            15.7618
+          ]
+        }
+      },
+      "contact_1": {
+        "h_speed": {
+          "mean": 0.217,
+          "se": 0.0361,
+          "n": 4,
+          "vals": [
+            0.2048,
+            0.258,
+            0.1207,
+            0.2846
+          ]
+        },
+        "h_color": {
+          "mean": 0.2716,
+          "se": 0.0608,
+          "n": 4,
+          "vals": [
+            0.4315,
+            0.2469,
+            0.1365,
+            0.2716
+          ]
+        },
+        "h_turn": {
+          "mean": 0.2856,
+          "se": 0.0168,
+          "n": 4,
+          "vals": [
+            0.2743,
+            0.2497,
+            0.2887,
+            0.3298
+          ]
+        },
+        "h_speed_2h": {
+          "mean": 0.2055,
+          "se": 0.0582,
+          "n": 4,
+          "vals": [
+            0.3133,
+            0.2716,
+            0.0496,
+            0.1876
+          ]
+        },
+        "h_color_2h": {
+          "mean": 0.2463,
+          "se": 0.0455,
+          "n": 4,
+          "vals": [
+            0.3479,
+            0.1311,
+            0.2775,
+            0.2287
+          ]
+        },
+        "climb_speed": {
+          "mean": 2.6423,
+          "se": 4.2898,
+          "n": 4,
+          "vals": [
+            -8.1818,
+            7.2852,
+            0.1201,
+            11.3457
+          ]
+        },
+        "climb_color": {
+          "mean": -4.7715,
+          "se": 7.9155,
+          "n": 4,
+          "vals": [
+            -27.8628,
+            6.9581,
+            3.784,
+            -1.9652
+          ]
+        },
+        "births": {
+          "mean": 197.0,
+          "se": 4.6007,
+          "n": 4,
+          "vals": [
+            207.0,
+            185.0,
+            196.0,
+            200.0
+          ]
+        },
+        "pairs": {
+          "mean": 197.0,
+          "se": 4.6007,
+          "n": 4,
+          "vals": [
+            207.0,
+            185.0,
+            196.0,
+            200.0
+          ]
+        },
+        "parent_share": {
+          "mean": 1.0,
+          "se": 0.0,
+          "n": 4,
+          "vals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mean_bots_2h": {
+          "mean": 18.625,
+          "se": 0.6836,
+          "n": 4,
+          "vals": [
+            20.4,
+            17.5,
+            19.0,
+            17.6
+          ]
+        },
+        "late_speed": {
+          "mean": 133.7232,
+          "se": 4.4218,
+          "n": 4,
+          "vals": [
+            126.2162,
+            140.0278,
+            126.0238,
+            142.625
+          ]
+        },
+        "speed_sd_2h": {
+          "mean": 16.9525,
+          "se": 0.6234,
+          "n": 4,
+          "vals": [
+            16.8202,
+            16.2276,
+            16.0114,
+            18.751
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "writeback_h_speed_all": {
+        "diff": 0.0244,
+        "se": 0.0398,
+        "z": 0.61,
+        "verdict": "VANISHES"
+      },
+      "writeback_h_speed_2h": {
+        "diff": -0.0033,
+        "se": 0.091,
+        "z": -0.04,
+        "verdict": "VANISHES"
+      },
+      "writeback_h_color_2h": {
+        "diff": -0.1334,
+        "se": 0.0733,
+        "z": -1.82,
+        "verdict": "VANISHES"
+      },
+      "writeback_climb_speed": {
+        "diff": 0.0007,
+        "se": 2.0689,
+        "z": 0.0,
+        "verdict": "VANISHES"
+      },
+      "contact_h_speed_all": {
+        "diff": 0.2366,
+        "se": 0.0384,
+        "z": 6.17,
+        "verdict": "HOLDS"
+      },
+      "contact_h_speed_2h": {
+        "diff": 0.2536,
+        "se": 0.0687,
+        "z": 3.69,
+        "verdict": "HOLDS"
+      },
+      "contact_h_color_2h": {
+        "diff": 0.222,
+        "se": 0.0863,
+        "z": 2.57,
+        "verdict": "VANISHES"
+      },
+      "contact_climb_speed": {
+        "diff": 2.0106,
+        "se": 4.3231,
+        "z": 0.47,
+        "verdict": "VANISHES"
+      }
+    }
+  },
+  "results": [
+    {
+      "arm": "clone_w0",
+      "seed": 21,
+      "status": "ok",
+      "wall_s": 1179.8,
+      "births": 162,
+      "pairs": 162,
+      "births_2h": 74,
+      "parent_share": 1.0,
+      "min_bots_2h": 9,
+      "mean_bots_2h": 15.5,
+      "end_bots": 15,
+      "max_gen": 21,
+      "h_speed": -0.0306,
+      "h_color": -0.1361,
+      "h_turn": 0.0107,
+      "h_speed_2h": -0.0334,
+      "h_color_2h": -0.0238,
+      "h_turn_2h": 0.2019,
+      "climb_speed": -1.2582,
+      "climb_color": -1.6459,
+      "founder_speed": 60.0,
+      "late_speed": 57.1613,
+      "speed_sd_2h": 15.1595
+    },
+    {
+      "arm": "clone_w0",
+      "seed": 22,
+      "status": "ok",
+      "wall_s": 1183.1,
+      "births": 181,
+      "pairs": 181,
+      "births_2h": 85,
+      "parent_share": 1.0,
+      "min_bots_2h": 9,
+      "mean_bots_2h": 17.5,
+      "end_bots": 12,
+      "max_gen": 18,
+      "h_speed": 0.0484,
+      "h_color": 0.0013,
+      "h_turn": 0.0648,
+      "h_speed_2h": 0.1702,
+      "h_color_2h": 0.1197,
+      "h_turn_2h": -0.0576,
+      "climb_speed": 1.4974,
+      "climb_color": 0.9124,
+      "founder_speed": 60.0,
+      "late_speed": 58.08,
+      "speed_sd_2h": 17.7273
+    },
+    {
+      "arm": "clone_w0",
+      "seed": 23,
+      "status": "ok",
+      "wall_s": 1169.2,
+      "births": 148,
+      "pairs": 148,
+      "births_2h": 84,
+      "parent_share": 1.0,
+      "min_bots_2h": 10,
+      "mean_bots_2h": 16.4,
+      "end_bots": 13,
+      "max_gen": 19,
+      "h_speed": -0.0141,
+      "h_color": 0.0206,
+      "h_turn": -0.0823,
+      "h_speed_2h": -0.0124,
+      "h_color_2h": 0.1228,
+      "h_turn_2h": -0.1296,
+      "climb_speed": 0.6883,
+      "climb_color": -2.5168,
+      "founder_speed": 60.0,
+      "late_speed": 61.5333,
+      "speed_sd_2h": 17.039
+    },
+    {
+      "arm": "clone_w0",
+      "seed": 24,
+      "status": "ok",
+      "wall_s": 1183.8,
+      "births": 181,
+      "pairs": 181,
+      "births_2h": 85,
+      "parent_share": 1.0,
+      "min_bots_2h": 10,
+      "mean_bots_2h": 17.0,
+      "end_bots": 15,
+      "max_gen": 15,
+      "h_speed": 0.0308,
+      "h_color": -0.1525,
+      "h_turn": 0.0339,
+      "h_speed_2h": -0.0061,
+      "h_color_2h": -0.0993,
+      "h_turn_2h": 0.1383,
+      "climb_speed": -4.6715,
+      "climb_color": -1.8365,
+      "founder_speed": 60.0,
+      "late_speed": 56.9167,
+      "speed_sd_2h": 16.0348
+    },
+    {
+      "arm": "clone_w1",
+      "seed": 21,
+      "status": "ok",
+      "wall_s": 1181.3,
+      "births": 165,
+      "pairs": 165,
+      "births_2h": 72,
+      "parent_share": 1.0,
+      "min_bots_2h": 10,
+      "mean_bots_2h": 14.8,
+      "end_bots": 10,
+      "max_gen": 18,
+      "h_speed": 0.0321,
+      "h_color": -0.1673,
+      "h_turn": -0.0544,
+      "h_speed_2h": 0.1544,
+      "h_color_2h": -0.228,
+      "h_turn_2h": 0.0868,
+      "climb_speed": -3.4563,
+      "climb_color": -2.6533,
+      "founder_speed": 60.0,
+      "late_speed": 56.8889,
+      "speed_sd_2h": 15.1618
+    },
+    {
+      "arm": "clone_w1",
+      "seed": 22,
+      "status": "ok",
+      "wall_s": 1187.6,
+      "births": 197,
+      "pairs": 197,
+      "births_2h": 103,
+      "parent_share": 1.0,
+      "min_bots_2h": 14,
+      "mean_bots_2h": 19.8,
+      "end_bots": 21,
+      "max_gen": 22,
+      "h_speed": 0.1209,
+      "h_color": -0.0821,
+      "h_turn": 0.0906,
+      "h_speed_2h": 0.1002,
+      "h_color_2h": -0.0833,
+      "h_turn_2h": 0.1162,
+      "climb_speed": 2.9523,
+      "climb_color": 1.368,
+      "founder_speed": 60.0,
+      "late_speed": 64.7,
+      "speed_sd_2h": 16.425
+    },
+    {
+      "arm": "clone_w1",
+      "seed": 23,
+      "status": "ok",
+      "wall_s": 1176.3,
+      "births": 167,
+      "pairs": 167,
+      "births_2h": 83,
+      "parent_share": 1.0,
+      "min_bots_2h": 8,
+      "mean_bots_2h": 16.2,
+      "end_bots": 16,
+      "max_gen": 19,
+      "h_speed": 0.0304,
+      "h_color": -0.0184,
+      "h_turn": -0.0039,
+      "h_speed_2h": 0.0486,
+      "h_color_2h": 0.007,
+      "h_turn_2h": -0.0689,
+      "climb_speed": -3.3996,
+      "climb_color": -1.7729,
+      "founder_speed": 60.0,
+      "late_speed": 55.0,
+      "speed_sd_2h": 16.2148
+    },
+    {
+      "arm": "clone_w1",
+      "seed": 24,
+      "status": "ok",
+      "wall_s": 1180.5,
+      "births": 176,
+      "pairs": 176,
+      "births_2h": 79,
+      "parent_share": 1.0,
+      "min_bots_2h": 6,
+      "mean_bots_2h": 15.6,
+      "end_bots": 24,
+      "max_gen": 20,
+      "h_speed": -0.0515,
+      "h_color": -0.1385,
+      "h_turn": 0.1609,
+      "h_speed_2h": -0.1981,
+      "h_color_2h": -0.1096,
+      "h_turn_2h": 0.0672,
+      "climb_speed": 0.1625,
+      "climb_color": -2.9797,
+      "founder_speed": 60.0,
+      "late_speed": 66.2857,
+      "speed_sd_2h": 17.4383
+    },
+    {
+      "arm": "contact_0",
+      "seed": 21,
+      "status": "ok",
+      "wall_s": 1207.3,
+      "births": 196,
+      "pairs": 196,
+      "births_2h": 97,
+      "parent_share": 1.0,
+      "min_bots_2h": 13,
+      "mean_bots_2h": 19.6,
+      "end_bots": 17,
+      "max_gen": 20,
+      "h_speed": -0.009,
+      "h_color": 0.0139,
+      "h_turn": 0.0374,
+      "h_speed_2h": -0.1123,
+      "h_color_2h": -0.0978,
+      "h_turn_2h": 0.0175,
+      "climb_speed": -0.307,
+      "climb_color": -3.0232,
+      "founder_speed": 106.88,
+      "late_speed": 128.0,
+      "speed_sd_2h": 16.1156
+    },
+    {
+      "arm": "contact_0",
+      "seed": 22,
+      "status": "ok",
+      "wall_s": 1204.6,
+      "births": 190,
+      "pairs": 190,
+      "births_2h": 89,
+      "parent_share": 1.0,
+      "min_bots_2h": 14,
+      "mean_bots_2h": 17.9,
+      "end_bots": 21,
+      "max_gen": 20,
+      "h_speed": -0.0517,
+      "h_color": 0.0258,
+      "h_turn": 0.0627,
+      "h_speed_2h": -0.1102,
+      "h_color_2h": 0.2245,
+      "h_turn_2h": -0.0433,
+      "climb_speed": 0.5173,
+      "climb_color": 0.1395,
+      "founder_speed": 119.25,
+      "late_speed": 127.5429,
+      "speed_sd_2h": 16.6235
+    },
+    {
+      "arm": "contact_0",
+      "seed": 23,
+      "status": "ok",
+      "wall_s": 1203.9,
+      "births": 186,
+      "pairs": 186,
+      "births_2h": 95,
+      "parent_share": 1.0,
+      "min_bots_2h": 11,
+      "mean_bots_2h": 19.5,
+      "end_bots": 18,
+      "max_gen": 19,
+      "h_speed": 0.0091,
+      "h_color": 0.0028,
+      "h_turn": -0.0885,
+      "h_speed_2h": 0.0158,
+      "h_color_2h": -0.0717,
+      "h_turn_2h": -0.0345,
+      "climb_speed": 2.1568,
+      "climb_color": -1.5874,
+      "founder_speed": 120.25,
+      "late_speed": 130.7027,
+      "speed_sd_2h": 17.8312
+    },
+    {
+      "arm": "contact_0",
+      "seed": 24,
+      "status": "ok",
+      "wall_s": 1210.1,
+      "births": 205,
+      "pairs": 205,
+      "births_2h": 96,
+      "parent_share": 1.0,
+      "min_bots_2h": 16,
+      "mean_bots_2h": 19.7,
+      "end_bots": 18,
+      "max_gen": 19,
+      "h_speed": -0.0268,
+      "h_color": 0.0082,
+      "h_turn": 0.0387,
+      "h_speed_2h": 0.0144,
+      "h_color_2h": 0.0423,
+      "h_turn_2h": 0.0671,
+      "climb_speed": 0.1596,
+      "climb_color": 1.1616,
+      "founder_speed": 105.25,
+      "late_speed": 132.2895,
+      "speed_sd_2h": 15.7618
+    },
+    {
+      "arm": "contact_1",
+      "seed": 21,
+      "status": "ok",
+      "wall_s": 1216.5,
+      "births": 207,
+      "pairs": 207,
+      "births_2h": 100,
+      "parent_share": 1.0,
+      "min_bots_2h": 15,
+      "mean_bots_2h": 20.4,
+      "end_bots": 17,
+      "max_gen": 19,
+      "h_speed": 0.2048,
+      "h_color": 0.4315,
+      "h_turn": 0.2743,
+      "h_speed_2h": 0.3133,
+      "h_color_2h": 0.3479,
+      "h_turn_2h": 0.2452,
+      "climb_speed": -8.1818,
+      "climb_color": -27.8628,
+      "founder_speed": 106.88,
+      "late_speed": 126.2162,
+      "speed_sd_2h": 16.8202
+    },
+    {
+      "arm": "contact_1",
+      "seed": 22,
+      "status": "ok",
+      "wall_s": 1208.3,
+      "births": 185,
+      "pairs": 185,
+      "births_2h": 84,
+      "parent_share": 1.0,
+      "min_bots_2h": 13,
+      "mean_bots_2h": 17.5,
+      "end_bots": 19,
+      "max_gen": 19,
+      "h_speed": 0.258,
+      "h_color": 0.2469,
+      "h_turn": 0.2497,
+      "h_speed_2h": 0.2716,
+      "h_color_2h": 0.1311,
+      "h_turn_2h": 0.2405,
+      "climb_speed": 7.2852,
+      "climb_color": 6.9581,
+      "founder_speed": 119.25,
+      "late_speed": 140.0278,
+      "speed_sd_2h": 16.2276
+    },
+    {
+      "arm": "contact_1",
+      "seed": 23,
+      "status": "ok",
+      "wall_s": 1210.7,
+      "births": 196,
+      "pairs": 196,
+      "births_2h": 100,
+      "parent_share": 1.0,
+      "min_bots_2h": 13,
+      "mean_bots_2h": 19.0,
+      "end_bots": 24,
+      "max_gen": 21,
+      "h_speed": 0.1207,
+      "h_color": 0.1365,
+      "h_turn": 0.2887,
+      "h_speed_2h": 0.0496,
+      "h_color_2h": 0.2775,
+      "h_turn_2h": 0.2052,
+      "climb_speed": 0.1201,
+      "climb_color": 3.784,
+      "founder_speed": 120.25,
+      "late_speed": 126.0238,
+      "speed_sd_2h": 16.0114
+    },
+    {
+      "arm": "contact_1",
+      "seed": 24,
+      "status": "ok",
+      "wall_s": 1210.3,
+      "births": 200,
+      "pairs": 200,
+      "births_2h": 92,
+      "parent_share": 1.0,
+      "min_bots_2h": 15,
+      "mean_bots_2h": 17.6,
+      "end_bots": 25,
+      "max_gen": 17,
+      "h_speed": 0.2846,
+      "h_color": 0.2716,
+      "h_turn": 0.3298,
+      "h_speed_2h": 0.1876,
+      "h_color_2h": 0.2287,
+      "h_turn_2h": 0.112,
+      "climb_speed": 11.3457,
+      "climb_color": -1.9652,
+      "founder_speed": 105.25,
+      "late_speed": 142.625,
+      "speed_sd_2h": 18.751
+    }
+  ]
+}

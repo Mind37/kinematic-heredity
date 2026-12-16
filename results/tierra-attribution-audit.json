@@ -1,0 +1,278 @@
+{
+  "orig_1200_1207": {
+    "builder": {
+      "speed": {
+        "h_bin10k": {
+          "mean": 0.4012,
+          "se": 0.0105,
+          "t": 38.08
+        },
+        "total": {
+          "mean": 0.3647,
+          "se": 0.099,
+          "t": 3.68
+        },
+        "selection": {
+          "mean": 0.8678,
+          "se": 0.2295,
+          "t": 3.78
+        },
+        "transmission": {
+          "mean": -0.5031,
+          "se": 0.2067,
+          "t": -2.43
+        }
+      },
+      "color": {
+        "h_bin10k": {
+          "mean": 0.4026,
+          "se": 0.0112,
+          "t": 36.08
+        },
+        "total": {
+          "mean": 0.0234,
+          "se": 0.1025,
+          "t": 0.23
+        },
+        "selection": {
+          "mean": 0.1046,
+          "se": 0.2132,
+          "t": 0.49
+        },
+        "transmission": {
+          "mean": -0.0812,
+          "se": 0.2297,
+          "t": -0.35
+        }
+      }
+    },
+    "toucher": {
+      "speed": {
+        "h_bin10k": {
+          "mean": 0.3898,
+          "se": 0.0061,
+          "t": 64.2
+        },
+        "total": {
+          "mean": 0.306,
+          "se": 0.1011,
+          "t": 3.03
+        },
+        "selection": {
+          "mean": 0.0494,
+          "se": 0.1118,
+          "t": 0.44
+        },
+        "transmission": {
+          "mean": 0.2565,
+          "se": 0.0734,
+          "t": 3.49
+        }
+      },
+      "color": {
+        "h_bin10k": {
+          "mean": 0.3747,
+          "se": 0.0099,
+          "t": 37.67
+        },
+        "total": {
+          "mean": 0.0532,
+          "se": 0.0751,
+          "t": 0.71
+        },
+        "selection": {
+          "mean": -0.1027,
+          "se": 0.0937,
+          "t": -1.1
+        },
+        "transmission": {
+          "mean": 0.1559,
+          "se": 0.1268,
+          "t": 1.23
+        }
+      }
+    },
+    "builder_toucher_disagree": {
+      "mean": 0.7573,
+      "se": 0.0025,
+      "t": 304.29
+    },
+    "joint_distinct": {
+      "speed": {
+        "builder_coef": {
+          "mean": 0.328,
+          "se": 0.0101,
+          "t": 32.34
+        },
+        "toucher_coef": {
+          "mean": 0.3119,
+          "se": 0.0064,
+          "t": 48.59
+        }
+      },
+      "color": {
+        "builder_coef": {
+          "mean": 0.3392,
+          "se": 0.0111,
+          "t": 30.49
+        },
+        "toucher_coef": {
+          "mean": 0.2986,
+          "se": 0.01,
+          "t": 29.77
+        }
+      }
+    },
+    "builder_speed_offset_fraction": {
+      "point": 0.5798,
+      "ci95": [
+        0.2464,
+        0.766
+      ]
+    }
+  },
+  "rep_1300_1307": {
+    "builder": {
+      "speed": {
+        "h_bin10k": {
+          "mean": 0.4235,
+          "se": 0.0091,
+          "t": 46.61
+        },
+        "total": {
+          "mean": 0.4598,
+          "se": 0.0924,
+          "t": 4.98
+        },
+        "selection": {
+          "mean": 1.0762,
+          "se": 0.2166,
+          "t": 4.97
+        },
+        "transmission": {
+          "mean": -0.6164,
+          "se": 0.2115,
+          "t": -2.91
+        }
+      },
+      "color": {
+        "h_bin10k": {
+          "mean": 0.4166,
+          "se": 0.0044,
+          "t": 94.84
+        },
+        "total": {
+          "mean": -0.009,
+          "se": 0.1282,
+          "t": -0.07
+        },
+        "selection": {
+          "mean": 0.0087,
+          "se": 0.1586,
+          "t": 0.05
+        },
+        "transmission": {
+          "mean": -0.0177,
+          "se": 0.1249,
+          "t": -0.14
+        }
+      }
+    },
+    "toucher": {
+      "speed": {
+        "h_bin10k": {
+          "mean": 0.3989,
+          "se": 0.0105,
+          "t": 38.08
+        },
+        "total": {
+          "mean": 0.4023,
+          "se": 0.0861,
+          "t": 4.67
+        },
+        "selection": {
+          "mean": 0.3115,
+          "se": 0.2252,
+          "t": 1.38
+        },
+        "transmission": {
+          "mean": 0.0908,
+          "se": 0.1826,
+          "t": 0.5
+        }
+      },
+      "color": {
+        "h_bin10k": {
+          "mean": 0.3857,
+          "se": 0.006,
+          "t": 64.73
+        },
+        "total": {
+          "mean": 0.0103,
+          "se": 0.1144,
+          "t": 0.09
+        },
+        "selection": {
+          "mean": 0.1105,
+          "se": 0.1156,
+          "t": 0.96
+        },
+        "transmission": {
+          "mean": -0.1001,
+          "se": 0.1291,
+          "t": -0.78
+        }
+      }
+    },
+    "builder_toucher_disagree": {
+      "mean": 0.749,
+      "se": 0.0028,
+      "t": 268.92
+    },
+    "joint_distinct": {
+      "speed": {
+        "builder_coef": {
+          "mean": 0.3493,
+          "se": 0.0087,
+          "t": 40.19
+        },
+        "toucher_coef": {
+          "mean": 0.3195,
+          "se": 0.0098,
+          "t": 32.48
+        }
+      },
+      "color": {
+        "builder_coef": {
+          "mean": 0.3491,
+          "se": 0.0039,
+          "t": 89.59
+        },
+        "toucher_coef": {
+          "mean": 0.3047,
+          "se": 0.0055,
+          "t": 54.95
+        }
+      }
+    },
+    "builder_speed_offset_fraction": {
+      "point": 0.5728,
+      "ci95": [
+        0.3283,
+        0.726
+      ]
+    }
+  },
+  "late_vs_clone_clustered": {
+    "share": {
+      "mean": 0.4776,
+      "se": 0.0327,
+      "t": 14.59
+    },
+    "excess": {
+      "mean": -0.0224,
+      "se": 0.0327,
+      "t": -0.68
+    }
+  }
+}

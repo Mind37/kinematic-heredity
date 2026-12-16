@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dylib
+*.egg-info/
+.pytest_cache/
+runs/
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.xdv

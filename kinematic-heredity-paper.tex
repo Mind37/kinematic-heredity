@@ -1,0 +1,400 @@
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[11pt]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{3}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+\else
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{%
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath}
+}{}
+\IfFileExists{parskip.sty}{%
+  \usepackage{parskip}
+}{%
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={When does kinematic replication support evolution? A cross-simulator study of heredity and adaptation},
+  pdfauthor={Bill Parker},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue}
+}
+
+\title{When does kinematic replication support evolution?\\A cross-simulator study of heredity and adaptation}
+\author{Bill Parker\\[2pt]\small Mind37}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kinematic self-replicators---such as biological robots (xenobots) pioneered by Michael Levin, Josh Bongard, Sam Kriegman, Douglas Blackiston, and collaborators---assemble new individuals from loose environmental cells, raising the question of how heritable variation could arise when offspring receive no parental genome directly. We investigate this question across two independently implemented 2D computational models: a discrete integer lattice (\emph{Biobot Tierra}) and a continuous-particle \emph{Replication Arena}. Under explicit behavioral inheritance in Tierra, populations rapidly adapt through selection on existing variation before reaching a plateau; clonal runs show cumulative change from new mutations, and sustained directional change depends on opportunities for further improvement rather than a bounded trait optimum. We then replace direct parent-to-offspring assignment with two local cell-state transfer rules: passive recycling of cell state from dying bots and active contact transfer during assembly. Cross-simulator comparisons exposed numerical artifacts in both engines, including an upward integer-rounding bias and temporal confounding in Tierra that had generated convincing but spurious evidence of passive write-back heredity and adaptation. After correction, neither simulator detects a reliable hereditary response from passive recycling, whereas contact-mediated state transfer during assembly produces substantial organism-level heritability in both models (within-window slopes $h = 0.438$ in Tierra and $h = 0.227$ in the Arena, matched by a neutral marker). In Tierra, contact transfer also supports a replicated cumulative increase in swimming speed from initially identical founders (untested so far in the particle simulator), while revealing that parent--offspring resemblance persists across multiple contributors even as Price-equation attribution to selection versus transmission depends strongly on which contributor is designated the parent. These results clarify how distributed hereditary information can arise from local state-transfer rules, highlight why independent simulators and neutral controls are essential against numerical artifacts, and remain computational findings unverified in living xenobots.
+
+\medskip
+
+\noindent\textbf{Keywords:} kinematic self-replication, xenobots, emergent heredity, artificial life, compositional inheritance, model docking, Price equation.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The computational study reported here builds directly on the experimental and theoretical program of Michael Levin, Josh Bongard, Sam Kriegman, Douglas Blackiston, and their collaborators at Tufts University and the University of Vermont. Beginning with computer-designed biological robots assembled from \emph{Xenopus laevis} embryonic cells (xenobots) \cite{kriegman2020}, and progressing to self-assembling, cilia-driven cellular swarms equipped with readable molecular memory \cite{blackiston2021}, their group demonstrated an unexpected biological phenomenon: \emph{kinematic self-replication} \cite{kriegman2021}. Swimming xenobots gather dissociated stem cells into compact piles that mature into new motile bots over several days, and an AI-designed C-shaped (``Pac-Man'') morphology gathers larger piles and extends replication from one generation to four. In parallel, Levin and colleagues have shown across regenerative model organisms that living tissues store persistent, reprogrammable non-genetic information in endogenous bioelectric networks \cite{durant2017,levin2021}.
+
+Crucially, however, faithful transmission of engineered parental morphology across kinematic generations has not been demonstrated in real xenobots: every cell carries the same unmodified frog genome, loose cells are supplied externally, and offspring round up into spheres regardless of parental shape. Because heritable variation is required for a sustained evolutionary response to selection, the absence of demonstrated high-fidelity transmission of parental traits may limit cumulative Darwinian evolution through the observed kinematic reproductive process \cite{kriegman2021,stock2024}.
+
+This juxtaposition---kinematic self-replication discovered by Kriegman, Blackiston, Levin, and Bongard \cite{kriegman2021}, alongside Levin's demonstrations of non-genetic cellular and bioelectric memory \cite{blackiston2021,durant2017,levin2021}---poses a central question inspired by classic digital-evolution studies \cite{ray1991,bedau1992}: \emph{can a population of kinematic replicators acquire organism-level heredity through local interactions with its building material, without explicitly assigning each offspring a parental genome, and which evolutionary claims survive a change of physics engine?}
+
+Three methodological gaps recur in artificial-life studies of this kind. First, an early upward shift in a trait mean is easily mistaken for sustained cumulative evolution when it is merely one round of sorting standing variation. Second, a model that directly assigns a parent's genome to a newborn assumes organism-level heredity rather than asking how it could emerge from local interactions with cells carrying graded states---a question closely connected to compositional inheritance in prebiotic assemblies \cite{segre2000,vasas2010} and ecological scaffolding \cite{black2020}. Third, results obtained inside a single simulator can quietly depend on discretization, rounding, or crowding assumptions; testing conclusions across independently built simulators (``docking'' \cite{axtell1996}) is rare in computational biology.
+
+We address all three gaps across a sequence of studies in two independent simulators (Fig.~\ref{fig:mechanisms}):
+\begin{enumerate}
+  \item \textbf{Explicit inheritance channels (Biobot Tierra, T0--T9).} Directly assigning a builder's swimming speed produces a rapid competitive shift by sorting standing variation, followed by a flat plateau across a 360-dish phase diagram. Copying shape fails in this lattice, and blending across cells erases variance (reproducing Fleeming Jenkin's blending objection \cite{jenkin1867}).
+  \item \textbf{Dissecting the plateau (U1--U4).} Pre-registered and replicated interventions show that a mild speed cost fails to sustain improvement, clonal founders accumulate new mutations up to the same optimum as varied founders, an unbounded trait keeps climbing where a ceilinged control stops, and a changing world produces tracking oscillation without accumulation.
+  \item \textbf{Emergent organism-level heredity through local cell-state transfer, docked across two simulators.} Replacing direct parent-to-offspring assignment with passive post-mortem recycling versus active contact transfer during assembly uncovered real numerical artifacts in \emph{both} engines---including an integer-rounding bias in Tierra that had generated a convincing but spurious quantitative theory of write-back adaptation. After correcting both engines, fresh-seed confirmations agree on the qualitative physical distinction: passive recycling shows no detectable excess heredity over control once cells mix, whereas local contact transfer during assembly generates substantial organism-level heritability in both simulators and drives a selection-backed cumulative speed climb from a slow clone in Tierra.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mechanisms.pdf}
+  \caption{\textbf{Overview of kinematic replication and the three modeled inheritance mechanisms.} Color tracks a heritable trait or neutral state marker, showing how physical material (cells) and state information move separately. (1) Lab baseline: loose cells assemble into a spherical newborn; faithful transmission of engineered parental morphology has not been demonstrated. (2) Explicit builder inheritance: the simulator copies the builder's traits directly at hatch. (3) Passive recycling ($w = 1$): dying bots shed their state into the loose pool, where diffusion and roaming bots blend it away before piles hatch. (4) Active contact transfer: dying bots release blank cells, while a living bot locally updates the state of loose cells during sweeping ($s_i' = s_i + k(b - s_i)$), allowing organism-level heritability to emerge from collective contact history without assigning a parental genome at hatch.}
+  \label{fig:mechanisms}
+\end{figure}
+
+All claims below concern these two 2D computational models; none is a claim that real frog or human cells implement the modeled transfer rules.
+
+\section{Models and Verification}\label{sec:models}
+
+\subsection{Biobot Tierra (lattice model)}
+
+Biobot Tierra simulates motile bots and loose cells on a $128 \times 128$ integer lattice inside a circular dish of radius 60 sites (\texttt{tierra.py}; browser twin in \texttt{arena.ts} verified step-for-step via golden parity checks). Each lattice site stores a cell count and a 5-component integer mean genome (0--255): \emph{mouth} (wedge half-angle $0^\circ$--$70^\circ$), \emph{size} (radius 3--6 sites), \emph{speed} ($\approx 3$--$8$ sites/s), \emph{turn} (steady turning bias), and \emph{color} (a strictly neutral marker with zero physical effect, used throughout as a drift and artifact gauge).
+
+At each step, bots advance, turn with angular jitter, bounce off walls and other bots, and push occupied sites beneath their bodies one dithered lattice step outward or into their mouth wedge. Loose cells undergo sticky diffusion with a per-site packing cap; whenever cells from multiple sources merge on a site, their mean genome is updated by \texttt{\_remix}. Every 10 steps (0.5 s), connected dense regions above threshold are scanned; a pile meeting minimum mass (\texttt{hatch\_mass}), compactness ($\ge 0.65$), and isolation (no bot within reach) for 3 s matures and hatches into a new bot. Bots live a fixed nominal lifespan (with $\pm 25\%$ jitter) and then release their cells back into the lattice over their body footprint.
+
+An initial 176-dish sweep used 40,000 cells, lifespan 2,400 steps, and uncapped hatches; populations collapsed to 2--6 bots because dead bots' released cells immediately re-hatched into progressively larger bots. Diagnosing this failure produced the standard \emph{research dish} (T2) used in all subsequent Tierra experiments: 100,000 cells, lifespan 4,800 steps (240 s), \texttt{hatch\_mass} = 600, and \texttt{hatch\_cap} enabled (each hatch takes exactly 600 cells, leaving excess loose). This dish holds $\approx 39$ bots steadily across 71--86 generations per 200,000 steps.
+
+Four explicit heredity channels were compared initially: \emph{none} (control: default sphere, random behavior and color), \emph{mold} (mouth, size, and color from the pile's builder---the bot that pushed the most cells into the pile---with random behavior), \emph{imprint} (speed, turn, and color from the last bot to touch the pile; default sphere), and \emph{carry} (all traits from the mean genome of the pile's cells). Follow-up experiments added \emph{imprint-builder} (behavior from the builder) and \emph{imprint-random} (behavior from a random toucher). Inherited genes receive zero-mean binomial-like mutation noise scaled by parameter \texttt{mutation} (default 16).
+
+\subsection{Fixed Replication Arena (continuous-particle model)}
+
+To test which results survive a complete change of physics engine, we ported Mind37's browser Replication Arena (\texttt{frontend/lib/alife/replication}) to JAX (\texttt{arena.py}) and then accelerated its inner step loop with a compiled C shared library (\texttt{arena\_c.c}, compiled with \texttt{clang -O3 -fno-math-errno}, called via \texttt{ctypes}). The Arena differs from Tierra in the exact mechanics most likely to affect heredity:
+\begin{itemize}
+  \item \textbf{Individual cells:} 40,000 continuous particles in the unit disk, each retaining its own floating-point state vector (speed, turn, color) with no lattice averaging until a pile hatches.
+  \item \textbf{Continuous forces:} Brownian diffusion ($D = 5\times 10^{-6}$), soft core repulsion inside cell radius $r = 0.005$, sticky attraction in $[r, 2r]$, and exact signed-distance projection (\texttt{sd\_bot}) out of Pac-Man or spherical bot bodies (radius $0.045$, speed $0.12\text{ s}^{-1}$ scaled $0.57\times$--$1.43\times$ by the speed gene).
+  \item \textbf{Pile detection and parent vote:} every 0.5 s, cells are binned on a $128\times 128$ grid, $3\times 3$ smoothed, thresholded at $\min(8, \max(4, 1.8\,\bar{\rho}))$, and checked for mass, compactness ($\ge 0.65$), and 3 s isolation. A pile's parent is the bot slot that most recently touched the majority of its mass.
+\end{itemize}
+
+The C kernel replaces JAX's padded 9-bin gather and full-$N$ bot loop with an $O(N)$ stable counting sort, exact bin-occupancy neighbor iteration, and bounding-circle filtering for bot projection. On 8 parallel workers (Apple M4, 40,000 cells, $\Delta t = 1/60$ s), wall time dropped from 7.2 s to 0.588 s per simulated second per worker ($12.2\times$ speedup). In unit tests (\texttt{tests/test\_arena.py}, 8/8 passing), feeding identical JAX Gaussian draws into both kernels reproduces 1-step positions and bot states within $< 5\times 10^{-6}$ float32 error, with exact identity on \texttt{touch\_slot}, \texttt{touch\_step}, and neighbor-bin overflow counts across both spherical and Pac-Man shapes, with and without crowding spill; determinism, exact cell-mass conservation, and heredity invariants also pass.
+
+\subsection{Statistical and registration protocol}
+
+We distinguish prospectively registered confirmatory studies from exploratory diagnostics and follow-up experiments. Pre-registered confirmatory studies---T7, T8, U1--U4, the corrected Tierra confirmation (seeds 1200--1207), and the Fixed Arena confirmation (seeds 31--38)---fixed their arms, sample sizes, primary outcomes, and decision thresholds in plan documents before running dishes on disjoint fresh seed blocks. Paired comparisons across seeds (sharing founders across arms within each seed) used one-sample $t$-tests with threshold $t \ge 2.6$; unpaired cross-arm contrasts in the cell-state transfer confirmations used the 3-SE rule ($z = (\bar{x}_A - \bar{x}_B)/\sqrt{\mathrm{SE}_A^2 + \mathrm{SE}_B^2} \ge 3.0$). The clonal contact-transfer study (Section~\ref{sec:clone_contact}) was conducted as a follow-up after the two-simulator confirmation, pairing seeds 1200--1207 against the saved \texttt{q2c-w0.0} baseline and then testing the result on an independent fresh seed block (1300--1307), a Price equation decomposition, and direct competition assays. Throughout, we pair trait trajectories with Price equation splits \cite{price1970}, neutral color-marker controls, competitive assays, and within-time-window detrended parent--offspring regressions. We use $h$ as an operational measure of parent--offspring resemblance, estimated by within-window regression; its interpretation differs from conventional narrow-sense genetic heritability, especially when multiple bots contribute to an offspring's pile.
+
+\section{Explicit Heredity: Sorting Followed by a Plateau}\label{sec:tseries}
+
+In the original 176-dish sweep (Tierra's initial dish), behavioral imprinting raised newborn speed by $+53 \pm 15$ above founders at mutation 16, with most of the shift occurring in generation 1 ($+34 \pm 9$) and flat trajectories thereafter. Shape copying (\emph{mold}) achieved high heritability ($h > 0.8$) but performed worse than the no-inheritance control because mouth shape barely affects pile formation in this lattice. Blending (\emph{carry}) tracked pile means closely ($h_{\text{pile}} = 0.53$--$1.01$) but collapsed newborn trait standard deviation to 7--15 (vs.\ $\approx 68$ among founders), leaving negligible variance for selection---a direct realization of Fleeming Jenkin's 1867 objection to blending inheritance \cite{jenkin1867}.
+
+Re-analyzing the original logs with the exact Price equation split \cite{price1970} confirmed that the early shift under \emph{imprint} (mutation 16, recorded parent) is pure selection: founders' cohort total change $+37.2 \pm 15.5$ splits into selection $+39.4 \pm 14.6$ and transmission $-2.2 \pm 3.4$, whereas later cohorts show $-0.01 \pm 0.47$ total change (Fig.~\ref{fig:sorting}b). Parent attribution mattered substantially: the last toucher was not the pile's builder in 65--69\% of births, and switching to \emph{imprint-builder} in the steady-population T2 research dish raised the steady speed shift from $+45$ to $+75$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_sorting_plateau.pdf}
+  \caption{\textbf{Explicit heredity produces one round of sorting, then plateaus.} (a) Pre-registered rerun T7 ($n = 16$ fresh seeds, T2 research dish): newborn speed above founders jumps in tenths 1--3 under \emph{imprint-builder} and \emph{imprint}, then holds flat; neither sustained-change test passes. (b) Exact Price equation decomposition of \emph{imprint} (mutation 16): generation 1 is driven entirely by selection ($+39.4 \pm 14.6$); later cohorts average zero.}
+  \label{fig:sorting}
+\end{figure}
+
+In the pre-registered rerun T7 (16 fresh seeds plus an 8-seed replication, Fig.~\ref{fig:sorting}a), neither sustained-change criterion passed for \emph{imprint} or \emph{imprint-builder} (tenths 2--5 slope S1: $+2.7 \pm 3.4$ and $+2.8 \pm 3.0$, $t < 1$; post-sorting cohort Price change S2: $+0.05 \pm 0.58$ and $-0.06 \pm 0.66$). Speed rose $+86$ more than the neutral color marker under both rules, ruling out drift. Direct competition assays (T5/T7: 8 late-run bots against 8 founder-like bots in a fresh dish) confirmed real competitive adaptation under \emph{imprint-builder}: late bots won $0.600 \pm 0.027$ of offspring in T5 and $0.585 \pm 0.022$ in T7 ($t = 3.87$, pass; across later sets of 100k dishes the share ranged $0.49$--$0.64$). Crucially, when founder-like rivals were given the late bots' speed, the advantage vanished ($0.459 \pm 0.037$), and dishes containing late bots alone showed no detectable increase in total reproductive output over founder-like dishes alone ($1.406 \pm 0.062$ vs.\ $1.379 \pm 0.050$ births per founder under the tested conditions). Thus the adaptation is competitive and carried by speed alone.
+
+A 360-dish phase diagram (T8: cell supplies 30k--100k $\times$ mutation 0--128 and speed-lifespan cost 0--750‰, 8 fresh seeds per cell) found essentially one phase wherever populations persisted ($\ge 40$k cells, 13--39 bots): an initial shift passed in all 24 populated cells at costs 0--250‰, including at \emph{mutation 0} ($+39$ to $+66$, with one founder's speed fixing), showing the shift is sorting of standing variation. Sustained change passed in only 1 of 40 cells (60k cells, cost 250‰, $+7.0 \pm 2.4$, $t = 2.88$), consistent with chance multiplicity.
+
+\section{Why Adaptation Plateaus: Pre-Registered Dissection (U1--U4)}\label{sec:useries}
+
+To determine \emph{why} adaptation stops after sorting, four candidate explanations were pre-registered and tested sequentially on fresh seed blocks (U1: 600--607; U2: 610--617, rep 710--717; U3: 620--627, rep 720--727; U4: 630--637, rep 730--737), all under \emph{imprint-builder} in the T2 dish (Table~\ref{tab:useries}, Fig.~\ref{fig:plateau}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pre-registered dissection of the Tierra plateau (U1--U4, $n = 8$ fresh seeds per block, pass threshold $t \ge 2.6$).}
+  \label{tab:useries}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+    \toprule
+    Experiment & Primary test & Primary result & Replication & Verdict \\
+    \midrule
+    U1: Mild cost (400k steps) & Sustained slope (tenths 4--10), cost 250‰ minus cost 0 & $-1.89 \pm 0.66$ ($t = -2.87$) & Not run (fail) & Mild cost fails to sustain climb; T8 hint fails ($t = -0.99$) \\
+    \addlinespace[4pt]
+    U2: Clone founders (200k) & Speed slope (tenths 1--10), mut 16 minus mut 0 (\texttt{orphans} off) & $+14.38 \pm 1.30$ ($t = 11.02$) & $+15.45 \pm 1.67$ ($t = 9.27$) & Passes: mutations climb 60 $\to$ 218.5 \\
+    \addlinespace[4pt]
+    U3: Unbounded skill (400k) & Skill slope (tenths 4--10): \texttt{log-1} vs.\ neutral (prim.); \texttt{log-5} vs.\ \texttt{ceiling-5} (sec.) & Prim: $+1.79 \pm 0.64$ ($t = 2.81$); Sec: $+4.99 \pm 1.42$ ($t = 3.52$) & Prim: $+0.57 \pm 0.71$ ($t = 0.80$); Sec: $+4.38 \pm 1.09$ ($t = 4.01$) & Primary fails drift; no-ceiling vs.\ ceiling replicates \\
+    \addlinespace[4pt]
+    U4: Changing world (400k) & Switching cost $0 \leftrightarrow 750$‰ ($P = 25$k): late tracking vs.\ constant 375‰; ratio $R$ & Track: $+18.7 \pm 7.0$ ($t = 2.68$); $R = 0.78$ [0.45, 1.36] & Track: $+40.4 \pm 9.7$ ($t = 4.19$); $R = 1.41$ [0.97, 2.04] & Tracking replicates; oscillation, not accumulation \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_why_plateau.pdf}
+  \caption{\textbf{Dissecting the plateau (U2--U4).} (a) U2: starting from a single slow clone (speed 60, \texttt{orphans} off), mutation magnitude governs the pace and extent of adaptation, with mutation 16 closely matching the varied-founder plateau (218.5 vs.\ 218.8), whereas mutation 4 reaches 109.1 and mutation 48 reaches 202.4. (b) U3: an unbounded lifespan-enhancing \texttt{skill} trait ($\pm 5$/birth) climbs continuously (10 $\to$ 69; replication 67), while the same trait with a cost ceiling stops at $\approx 12$. (c) U4: alternating speed cost every 25k or 50k steps (shaded: cost on) drives sustained tracking oscillation without accumulation.}
+  \label{fig:plateau}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{The tested mild speed cost failed to sustain improvement (U1).} Rerunning cost 250‰ vs.\ cost 0 for 400,000 steps across 60k, 80k, and 100k cells (72 dishes) did not replicate T8's single passing cell: the cost lowered late speed by $-19.4 \pm 3.9$ ($t = -5.02$) and yielded a slight decline over tenths 4--10 ($-1.89 \pm 0.66$, $t = -2.87$).
+  \item \textbf{New mutations accumulate readily from a clone (U2).} A pilot uncovered that untouched piles could hatch random ``orphan'' bots, acting as immigration into a clone; disabling \texttt{orphans} kept mutation-0 clones fixed at exactly 60. From an identical clone at speed 60, mutation 16 climbed continuously across all 8 seeds to 218.5 (matching varied founders' 218.8; $t = 11.02$, replicated $t = 9.27$), while neutral color stayed flat ($-2.67 \pm 3.40$). Lineages coalesced in 14--18 sweeps per dish in every arm including mutation 0, with founding mutations positive in 57\% of sweeps at mutation 16: cumulative adaptation proceeds through many small steps rather than rare large sweeps.
+  \item \textbf{Results support a bounded-payoff explanation (U3).} Adding an unbounded heritable integer \texttt{skill} scaling lifespan by $1 + 0.25 \ln(1 + s)$ (extended linearly below 0 so unbiased mutation stays unbiased) tested whether removing the trait ceiling sustains directional change. At step size $\pm 1$, selection sits near the drift barrier ($N_e s \approx 1$): the primary test against neutral drift passed narrowly ($t = 2.81$) but failed replication ($t = 0.80$), so step-1 climb against drift is not established. At step size $\pm 5$, the pre-registered secondary comparison against an identical trait with a linear cost per level (optimum at $s = 5$) passed strongly ($t = 3.52$) and replicated ($t = 4.01$): unbounded skill climbed 10 $\to$ 69 (67 in replication) and remained rising at step 400,000, whereas the ceiling arm flattened at $\approx 12$ by tenth 2. While other ecological mechanisms could also sustain change, these results support a limited-payoff account of the speed plateau.
+  \item \textbf{A moving optimum drives oscillation, not accumulation (U4).} Switching speed cost between 0 and 750‰ every $P = 25{,}000$ or $50{,}000$ steps kept selection active through the full 400,000-step run, with newborn speed SD maintained near 40 and late tracking passing ($t = 2.68$) and replicating ($t = 4.19$; 75--78\% of switches moving in the cost's direction at $P = 25$k, 93\% at $P = 50$k). Switching every $10{,}000$ steps ($\approx 2$ generations) was too fast to follow (56\% vs.\ 54\% in the constant arm). Speed swung repeatedly between two levels without accumulating new capabilities.
+\end{itemize}
+
+\section{Emergent Organism-Level Heredity Through Local Cell-State Transfer}\label{sec:docking}
+
+Every experiment above directly assigned a parent bot's genome to its newborn at hatching. To ask whether \emph{organism-level} parent--offspring heritability can instead emerge from local interactions between bots and loose cells, we removed direct genome assignment at hatch: a newborn's initial cell state is simply the mean state of the cells composing its pile, and its realized behavior adds developmental noise ($\sigma = 16$). We then compared two researcher-supplied local cell-state transfer rules (Fig.~\ref{fig:mechanisms}, rows 3--4):
+\begin{enumerate}
+  \item \textbf{Passive recycling / write-back ($w \in [0, 1]$):} on death, a bot releases its cells into the loose pool carrying
+  \begin{equation}
+    s_{\text{shed}} = s_{\text{body}} + w\,(b - s_{\text{body}}),
+  \end{equation}
+  where $s_{\text{body}}$ is the bot's initial pile mean and $b$ is its realized behavior. With $w = 0$, developmental variation dies with the body; with $w = 1$, released cells carry the dead bot's full behavior back into the dish.
+  \item \textbf{Active contact transfer ($k \in [0, 1]$):} dying bots release blank background cells (\texttt{shed\_nothing}), and any loose cell (or lattice site) contacted by a living bot updates its state toward that bot's behavior $b$:
+  \begin{equation}
+    s_i' = s_i + k\,(b - s_i).
+    \label{eq:contact}
+  \end{equation}
+\end{enumerate}
+
+An important conceptual distinction is worth stating explicitly. Equation~\eqref{eq:contact} specifies a local cell-level transmission rule supplied by the modeler (at $k = 1$, $s_i' = b$). What is \emph{not} programmed is organism-level inheritance: no parent is identified to copy a genome into a newborn, multiple bots can touch the same material, and uncontacted cells remain blank. The realized degree of parent--offspring resemblance emerges from the collective history of local interactions across multi-source piles. Furthermore, both rules model \emph{behavioral state transmission}; physical inheritance of morphology, in which offspring reconstruct parental geometry purely through mechanical and developmental interactions, remains an open problem.
+
+\subsection{How cross-simulator docking exposed numerical artifacts in both models}
+
+Testing these two transfer rules across Tierra and the Replication Arena uncovered substantial numerical artifacts in \emph{both} engines before the true cross-simulator result emerged:
+
+\textbf{1. Arena apex overlap and time-step dependence.} In the original continuous-particle Arena, wedge projection pushed cells from both sides of a Pac-Man mouth toward the apex where pairwise soft repulsion canceled, compressing 400--6,600 cells into a $0.01 \times 0.01$ bin. A convergence check at $\Delta t \in \{1/30, 1/60, 1/120\}$ s (40,000 cells, 3 seeds, 150 s) showed that spheres converged (2--4 births), whereas Pac-Man converged by $\Delta t = 1/60$ s to \emph{zero} births (100\% of large piles trapped inside mouths) and only dropped heaps at the coarse $\Delta t = 1/30$ s step of a slow browser tab (1--3 births). Adding a crowding-pressure spill limit (\texttt{pack} = 6 cells per $0.01\times 0.01$ bin, blurred excess gradient) and a fixed $\Delta t = 1/60$ s step dropped peak mouth density from $\approx 1{,}400$ to $\approx 45$ cells/bin and restored a step-independent Pac-Man advantage: 5, 4, 2 births vs.\ 1, 0, 1 for spheres by 150 s (and 11, 5, 8, 2 vs.\ 0, 0, 0, 0 in the 8-worker C verification).
+
+\textbf{2. Arena population screen and dead-bot self-rehatching.} Screening lifespans (200--600 s), cell supplies (30k--60k), and hatch masses (350--600) showed that 60k cells collapsed under \texttt{pack} = 6 because elevated pile thresholds merged dense regions below compactness 0.65, and spheres produced zero births. At 40k cells, releasing a dead bot's cells within $1\times$ \texttt{BOT\_RADIUS} caused immediate self-rehatching 3--10 s later and mass snowballing (649 $\to$ 1,573), mirroring Tierra's T1 bug. Adding \texttt{hatch\_cap} = True and dispersing dead cells to \texttt{death\_scatter} = $2.5\times$ \texttt{BOT\_RADIUS} (below the hatch threshold so living bots must re-sweep them) produced a steady equilibrium at \texttt{cells} = 40,000, \texttt{hatch\_mass} = 350, \texttt{life} = 200 s: 17--21 living bots, $\approx 10$ births/100 s, and $\approx 170$--$200$ parent--offspring pairs in 2,000 s.
+
+\textbf{3. Tierra's \texttt{\_remix} rounding bias and temporal confounding.} An initial 192-dish Tierra study (26 November 2026) appeared to establish a striking quantitative theory of passive write-back: strong heritability ($h = 0.71$), a steady clonal speed climb ($+44.0$ per 100k steps), an 8-lifetime cellular memory scale ($\approx 37{,}700$ steps), and linear payoff scaling ($\text{climb} = 59 h$, predicting an unseen $w = 0.25$ arm within 4\%). Yet when the identical contrast ran in the fixed Arena (Stage B, 4 development seeds, 2,000 s), contact held strongly ($h = 0.217 \pm 0.036$, $z = 6.17$) while write-back vanished ($h = 0.033 \pm 0.035$, $z = 0.61$; climb $-0.9$). A 4,000 s (20-lifespan) Arena diagnostic (Stage B2) ruled out short run length ($h = 0.012 \pm 0.024$) and wide swimming arcs (\texttt{turn\_scale} = 4: $h = -0.137 \pm 0.077$), while tightening death scatter to $1.0\times$ gave $h_{\text{cell}} = +0.203 \pm 0.020$ solely from 1-for-1 post-death self-rehatching ($h_{\text{cell}} = +0.64$ for births 0--20 s after parent death vs.\ $0.00$ for living parents, with no speed climb: $60 \to 62.4$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_remix_audit.pdf}
+  \caption{\textbf{Cross-simulator docking exposed two interlocking artifacts in Tierra's initial emergent-heredity study.} (a) Under Tierra's round-half-up \texttt{\_remix}, the strictly neutral \emph{color} marker climbed almost identically to \emph{speed} across every nonzero write-back arm and with no forgetting ($+47.8 \pm 0.8$ vs.\ $+46.6 \pm 0.5$ per 100k steps, $n = 12$); replacing \texttt{\_remix} with unbiased stochastic rounding eliminates both climbs ($n = 8$). (b) Pooling parent--offspring regression across the full 200k-step rounding ramp inflated write-back $h$ to $+0.71$, whereas within-10k-bin detrending collapses it to $+0.02$; unbiased contact ($k = 1$) retains $h = +0.44$ inside 10k bins.}
+  \label{fig:audit}
+\end{figure}
+
+Auditing Tierra's saved M4 birth logs revealed why Tierra had disagreed with the Arena (Fig.~\ref{fig:audit}):
+\begin{enumerate}
+  \item In \texttt{tierra.py}, \texttt{\_remix} computes \texttt{(weighted + safe // 2) // safe}, which rounds half-integers upward on every even cell count. Whenever differing integers mix ($w > 0$), repeated sweeping and drift inject a positive ramp into \emph{every} trait---including the neutral color marker ($+18.3 \pm 0.9$, $+25.7 \pm 2.0$, $+36.0 \pm 4.0$ at $w = 0.25, 0.5, 1.0$; $+47.8 \pm 0.8$ in \texttt{q1-hNone}, exceeding speed's $+46.6 \pm 0.5$). At $w = 0$, every loose cell remained fixed at 60, so no half-integers arose and nothing climbed.
+  \item Regressing offspring on parent pooled across the entire 200,000-step ramp turned that dish-wide trend into a spurious slope ($h = +0.71$ in \texttt{q2c-w1.0}; $+0.55$ in \texttt{q1-hNone}). Detrending within 10,000-step bins dropped those slopes to $+0.01$--$+0.05$, whereas contact (\texttt{q3-k1.0}) kept $+0.41$--$+0.46$ inside bins.
+\end{enumerate}
+
+Replacing \texttt{\_remix} on M4 seeds 1100--1101 with either round-half-to-even or exact unbiased stochastic rounding (\texttt{tierra\_remix\_audit.py}) immediately eliminated the write-back climb and heritability (\texttt{q2c-w1.0}: speed climb $-0.9$ to $+0.6$, $h_{\text{full}}$ $-0.04$ to $+0.04$; \texttt{q1-hNone}: speed climb $-0.8$ to $-0.4$, $h_{\text{full}} = -0.02$), while contact (\texttt{q3-k1.0}) remained strongly heritable ($h_{\text{bin10k}} = +0.35$--$+0.36$). Because T0--T9 and U1--U4 used direct genome copying (\emph{imprint}/\emph{imprint-builder}) rather than \texttt{\_remix}, none of Sections~\ref{sec:tseries}--\ref{sec:useries} is affected.
+
+\subsection{Fresh-seed confirmation across both simulators}
+
+With unbiased stochastic \texttt{\_remix} in Tierra (40 dishes on fresh seeds 1200--1207) and the fixed C-kernel Arena (32 dishes on fresh seeds 31--38, 2,000 s, $\Delta t = 1/60$ s), both simulators were tested on identical write-back and contact contrasts using within-window detrended heritability (10,000-step bins in Tierra; 200 s bins in the Arena). Both simulators agree on the qualitative distinction between passive recycling and active contact transfer, although the magnitude of realized heritability differs substantially between models (Table~\ref{tab:confirm}, Fig.~\ref{fig:two_sim}a).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fresh-seed confirmation of local cell-state transfer across both simulators ($n = 8$ fresh seeds per arm; unbiased stochastic \texttt{\_remix} in Tierra; within-window detrended $h$; 3-SE threshold). Speed climb units are per 100k steps in Tierra and per 1k simulated seconds in the Arena.}
+  \label{tab:confirm}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    Model & Arm & $h_{\text{speed}}$ (win.) & $h_{\text{color}}$ (win.) & Speed climb & vs.\ control ($z$) \\
+    \midrule
+    Tierra & Clone, $w = 0$ (200k) & $-0.003 \pm 0.006$ & $-0.002 \pm 0.007$ & $+0.2 \pm 0.2$ /100k & baseline \\
+    Tierra & Clone, $w = 1$ (200k) & $+0.006 \pm 0.008$ & $+0.005 \pm 0.009$ & $+0.9 \pm 0.8$ /100k & $z = +0.97$ (no excess) \\
+    Tierra & Contact, $k = 0$ (100k) & $+0.003 \pm 0.009$ & $-0.014 \pm 0.011$ & $-0.2 \pm 0.4$ /100k & baseline \\
+    Tierra & Contact, $k = 0.1$ (100k) & $+0.229 \pm 0.010$ & $+0.217 \pm 0.011$ & $+3.6 \pm 5.4$ /100k & $z = +17.24$ (holds) \\
+    Tierra & Contact, $k = 1.0$ (100k) & $+0.438 \pm 0.016$ & $+0.414 \pm 0.019$ & $+10.2 \pm 6.4$ /100k & $z = +23.98$ (holds) \\
+    \midrule
+    Arena & Clone, $w = 0$ (2k s) & $+0.002 \pm 0.034$ & $-0.016 \pm 0.013$ & $+0.8 \pm 0.8$ /1k s & baseline \\
+    Arena & Clone, $w = 1$ (2k s) & $-0.029 \pm 0.021$ & $-0.012 \pm 0.029$ & $+0.6 \pm 0.6$ /1k s & $z = -0.75$ (no excess) \\
+    Arena & Contact, $k = 0$ (2k s) & $-0.013 \pm 0.017$ & $-0.024 \pm 0.016$ & $+0.9 \pm 0.5$ /1k s & baseline \\
+    Arena & Contact, $k = 1.0$ (2k s) & $+0.227 \pm 0.014$ & $+0.182 \pm 0.018$ & $+0.4 \pm 3.3$ /1k s & $z = +11.01$ (holds) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_two_simulators.pdf}
+  \caption{\textbf{Two-simulator agreement and clonal speed climb under contact transfer.} (a) Within-window heritability $h$ ($\pm 1$ SE, $n = 8$ fresh seeds each): passive write-back shows no detectable excess over control in either Tierra or the Arena, while contact transfer produces substantial, trait-blind heritability on both speed and neutral color in both models. (b) Clonal founders in unbiased Tierra (speed 60, 200k steps): individual runs (thin lines) and means under contact transfer (\texttt{shed\_nothing}, $k = 1$) climb consistently above 60, while unbiased write-back ($w = 1$), no transfer ($w = 0, k = 0$), and neutral color stay flat.}
+  \label{fig:two_sim}
+\end{figure}
+
+Under passive write-back ($w = 1$), neither simulator detected any excess heritability or speed climb above its $w = 0$ control ($z = +0.97$ in Tierra; $z = -0.75$ in the Arena). Under contact transfer ($k = 1$), both simulators produced clear, trait-blind organism-level heritability, with neutral color matching speed closely ($+0.414 \pm 0.019$, $z = +19.7$ in Tierra; $+0.182 \pm 0.018$, $z = +8.7$ in the Arena; Arena direct pile-state heritability $h_{\text{cell}} = +0.233 \pm 0.012$, $z = +19.41$ vs.\ $+0.024 \pm 0.018$, $z = +1.28$ under write-back).
+
+Why is realized contact heritability nearly twice as large in Tierra ($0.438$) as in the Arena ($0.227$)? Both models apply Equation~\eqref{eq:contact} with $k = 1$, so plausible contributors to the gap include physical and representational differences: the number of distinct bots contributing to a typical pile, the fraction of uncontacted background particles swept into a heap by hydrodynamic/sticky attraction in the continuous Arena, site-level averaging vs.\ individual particle storage, and how closely the recorded majority-toucher matches the full mixture of cells in a hatching pile. Crucially, both engines still share the local transfer rule, pile-based hatching, and majority-contributor parent attribution; cross-simulator agreement tests whether the qualitative result survives different physical implementations of those assumptions, not whether those cellular rules exist in nature.
+
+\subsection{Follow-up: clonal evolution under contact transfer in Tierra}\label{sec:clone_contact}
+
+In the varied-founder contact runs above (100k steps in Tierra; 2,000 s in the Arena), speed climb did not cross 3 SE ($+10.2 \pm 6.4$ /100k steps, $z = +1.62$ in Tierra; $+0.4 \pm 3.3$ /1k s, $z = -0.15$ in the Arena). As a follow-up (not part of the original pre-registration), we tested whether contact transfer alone can drive directional evolution from an initially identical slow clone (speed 60, 200,000 steps, \texttt{shed\_nothing} = True, $k = 1.0$, unbiased stochastic \texttt{\_remix}) in Tierra: first on seeds 1200--1207 paired against the saved \texttt{q2c-w0.0} baseline, and then via an independent replication on disjoint seeds 1300--1307, a cohort Price equation split, and direct competition assays (Fig.~\ref{fig:two_sim}b).
+
+\textbf{Initial clonal block (seeds 1200--1207).} Every seed climbed above 60 (ending at 64.8--115.3, mean $82.0 \pm 6.2$ vs.\ $60.0 \pm 0.4$ in \texttt{q2c-w0.0}; paired late difference $+22.01 \pm 6.05$, $t = +3.64$). The paired speed slope was $+11.07 \pm 3.49$ per 100k steps ($t = +3.18$), with within-10k-bin heritability $h_{\text{speed}} = +0.401 \pm 0.011$ ($t = +29.65$) matched identically by neutral color ($+0.403 \pm 0.011$), while neutral color showed no detectable climb ($+1.61 \pm 4.22$, $t = +0.38$). Relative to explicit builder inheritance in U2 ($60 \to 218.5$ over 200k steps, endpoint gain $+158.5$), contact transfer achieved $+22.0$ over the same horizon (an endpoint-gain ratio of $\approx 7.2\times$, and a slope ratio of $\approx 6.5\times$ using U2's tenth-wise slope of $+14.38$ per 20k steps vs.\ $+2.21$ per 20k steps here); we report these measured trajectories without attributing the gap to a single cause.
+
+\textbf{Independent replication (seeds 1300--1307) and builder-attributed Price split.} Running the exact same clonal contact protocol on 8 completely disjoint fresh seeds replicated the directional climb strongly (Fig.~\ref{fig:two_sim}b). Every replication seed climbed above 60 (ending at 70.4--113.0, mean $90.5 \pm 4.5$, gain above 60: $+30.5 \pm 4.5$, $t = +6.84$), with a speed slope of $+15.53 \pm 2.54$ per 100k steps ($t = +6.12$) and within-10k-bin heritability $h_{\text{speed}} = +0.423 \pm 0.009$ ($h_{\text{color}} = +0.417 \pm 0.004$). Neutral color showed no directional climb ($+0.43 \pm 3.35$, $t = +0.13$; paired speed minus color slope $+15.10 \pm 4.22$, $t = +3.58$). Across both independent blocks, 16 of 16 seeds climbed above their founding clone speed.
+
+Decomposing complete cohorts across each 200k-step run via $\Delta \bar{z} = \operatorname{Cov}(w_i, z_i)/\bar{w} + \operatorname{E}(w_i \Delta z_i)/\bar{w}$ under builder-based reproductive attribution showed consistent positive selection overcoming negative transmission drag from multi-source pile averaging (Table~\ref{tab:attribution}): in the initial block, speed total change $+0.365 \pm 0.099$ ($t = +3.68$) split into selection $+0.868 \pm 0.230$ ($t = +3.78$) and transmission $-0.503 \pm 0.207$ ($t = -2.43$); in the replication block, total change $+0.460 \pm 0.092$ ($t = +5.00$) split into selection $+1.076 \pm 0.217$ ($t = +4.97$) and transmission $-0.616 \pm 0.211$ ($t = -2.92$). In both blocks, roughly half of builder-attributed selection was offset during transmission (point estimates 58.0\% and 57.3\%, with wide dish-level bootstrap 95\% intervals of 25--77\% and 33--73\%), while neutral color showed no consistent directional change across the two experimental blocks (Table~\ref{tab:attribution}).
+
+\textbf{Sensitivity to reproductive attribution and distributed inheritance.} Kinematic replication raises a fundamental measurement question avoided by single-parent inheritance: \emph{who is the parent of an offspring assembled by several individuals?} Re-analyzing all 16 clonal contact birth logs (\texttt{tierra\_attribution\_audit.py}) under both builder attribution (the bot credited with the largest site-weighted pile share) and last-toucher attribution revealed a striking divergence (Table~\ref{tab:attribution}). Although the builder and last toucher differed in $75.7\% \pm 0.2\%$ of births in the initial block and $74.9\% \pm 0.3\%$ in the replication block, operational parent--offspring resemblance $h$ remained nearly unchanged ($0.401$ vs.\ $0.390$, and $0.423$ vs.\ $0.399$). In contrast, the Price decomposition was highly sensitive to parental assignment: positive builder-attributed selection ($+0.868$ and $+1.076$) dropped sharply under last-toucher attribution ($+0.049 \pm 0.112$ and $+0.311 \pm 0.225$), shifting change into the transmission term ($+0.257$ and $+0.091$). Because cohorts are defined by the birth time of the attributed parent, reassigning parenthood also changes which offspring contribute to each cohort-level comparison (accounting for the different net cohort totals in Table~\ref{tab:attribution}); the underlying population trajectory remains identical.
+
+To test whether the similarity between builder and last-toucher resemblance merely reflected the $\approx 25\%$ of births where both were the same bot, we excluded all same-parent births and fitted a joint within-10k-bin regression of offspring trait on \emph{both} adults simultaneously (\texttt{tierra\_attribution\_audit.py}). Both contributors retained substantial independent predictive coefficients across every dish: for speed, builder $+0.328 \pm 0.010$ and last toucher $+0.312 \pm 0.006$ in the initial block ($+0.349 \pm 0.009$ and $+0.320 \pm 0.010$ in the replication block), matched closely by neutral color (builder $+0.339 \pm 0.011$, last toucher $+0.299 \pm 0.010$; replication $+0.349 \pm 0.004$ and $+0.305 \pm 0.005$). Although shared local environment, spatial assortment, and correlated contact histories can also contribute---and regression weights cannot establish exact causal inheritance fractions---this exploratory result is consistent with distributed inheritance through collective physical assembly. Thus, while directional speed change and distributed parent--offspring resemblance hold regardless of which participant is called the parent, decomposing the mechanism into selection versus transmission depends critically on how reproductive contribution is defined.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sensitivity of operational heritability $h$ and cohort Price decomposition to reproductive attribution (builder vs.\ last toucher) across the 16 clonal contact runs (exploratory reanalysis of saved birth logs; builder $\ne$ last toucher in $75.7\%$ and $74.9\%$ of births).}
+  \label{tab:attribution}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lllcccc@{}}
+    \toprule
+    Block ($n = 8$) & Attribution & Trait & $h$ (10k bin) & Selection & Transmission & Net change \\
+    \midrule
+    Init.\ (1200--07) & Builder & Speed & $+0.401 \pm 0.011$ & $+0.868 \pm 0.230$ & $-0.503 \pm 0.207$ & $+0.365 \pm 0.099$ \\
+    Init.\ (1200--07) & Last toucher & Speed & $+0.390 \pm 0.006$ & $+0.049 \pm 0.112$ & $+0.257 \pm 0.073$ & $+0.306 \pm 0.101$ \\
+    Init.\ (1200--07) & Builder & Color & $+0.403 \pm 0.011$ & $+0.105 \pm 0.213$ & $-0.081 \pm 0.230$ & $+0.023 \pm 0.102$ \\
+    Init.\ (1200--07) & Last toucher & Color & $+0.375 \pm 0.010$ & $-0.103 \pm 0.094$ & $+0.156 \pm 0.127$ & $+0.053 \pm 0.105$ \\
+    \midrule
+    Rep.\ (1300--07) & Builder & Speed & $+0.423 \pm 0.009$ & $+1.076 \pm 0.217$ & $-0.616 \pm 0.211$ & $+0.460 \pm 0.092$ \\
+    Rep.\ (1300--07) & Last toucher & Speed & $+0.399 \pm 0.011$ & $+0.311 \pm 0.225$ & $+0.091 \pm 0.183$ & $+0.402 \pm 0.086$ \\
+    Rep.\ (1300--07) & Builder & Color & $+0.417 \pm 0.004$ & $+0.009 \pm 0.159$ & $-0.018 \pm 0.125$ & $-0.009 \pm 0.128$ \\
+    Rep.\ (1300--07) & Last toucher & Color & $+0.386 \pm 0.006$ & $+0.111 \pm 0.116$ & $-0.100 \pm 0.129$ & $+0.011 \pm 0.108$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Competition assay.} To test whether the modest $+22$-unit speed gain from the initial block yields a detectable head-to-head reproductive advantage in short assays, we pitted 8 late-run bots from seeds 1200--1207 against 8 clone-speed-60 rivals (16 replicates across the 8 source dishes, 40k steps under identical contact $k = 1.0$, \texttt{shed\_nothing} = True, unbiased \texttt{\_remix}) and against 8 speed-matched rivals (8 replicates). Unlike the large $+75$-unit shift under explicit \emph{imprint-builder} (Section~\ref{sec:tseries}), late contact-evolved bots showed no detectable direct-offspring advantage against clone-60 rivals (offspring share $0.478 \pm 0.030$ across 16 replicates, or $0.478 \pm 0.033$, $t = -0.68$ when clustered by the 8 source dishes). Unexpectedly, the secondary speed-matched control yielded a late-bot share of $0.559 \pm 0.020$ ($t = +2.91$, $n = 8$, with all 8 replicates $\ge 0.50$). Because this was an unpredicted secondary contrast and late bots consistently occupied founder slots 0--7 (not counterbalanced against slots 8--15), we report it strictly as an exploratory observation---potentially reflecting turning-trait differences, rival-speed interactions, slot ordering, or chance---requiring counterbalanced replication before inferring any additional adaptation. Accordingly, we characterize the clonal contact result as replicated directional evolutionary change (with positive selection under builder attribution) rather than an assay-confirmed competitive advantage at 200k steps.
+
+\subsection{Summary across simulators}
+
+Table~\ref{tab:claimsim} synthesizes which findings hold across physics engines and which depend on modeling assumptions or remain untested.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Claim $\times$ Simulator summary across real xenobots, Biobot Tierra, and the fixed Replication Arena.}
+  \label{tab:claimsim}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+    \toprule
+    Claim & Real xenobots & Biobot Tierra (unbiased lattice) & Fixed Arena (continuous particles) \\
+    \midrule
+    C-shape (Pac-Man) out-replicates spheres & Holds \cite{kriegman2021} & \textbf{Vanishes} (16 settings searched) & \textbf{Holds} (only with crowding limit + fixed $\Delta t$) \\
+    \addlinespace[4pt]
+    Passive write-back from dying bots creates heredity & Unknown & \textbf{No excess} ($h = +0.006$, $z = +0.97$) & \textbf{No excess} ($h = -0.029$, $z = -0.75$) \\
+    \addlinespace[4pt]
+    Local contact transfer during assembly creates organism-level $h$ & Unknown & \textbf{Holds} ($h = +0.438$, $z = +24.0$; neutral color $+0.414$) & \textbf{Holds} ($h = +0.227$, $z = +11.0$; neutral color $+0.182$) \\
+    \addlinespace[4pt]
+    Contact transfer drives clonal speed climb & Unknown & \textbf{Holds} (16/16 seeds across 2 blocks; builder Price sel.\ $t = +3.78, +4.97$; 40k assay n.s.) & \textbf{Untested} (needs $\sim 40$ lifespans) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+\subsection{Numerical artifacts and false evidence of adaptation}
+
+A central methodological lesson of this study is how easily a subtle computational artifact can generate a coherent, quantitative evolutionary theory---including successful out-of-sample predictions---inside a single flawed simulator. In Tierra's November 2026 study, integer round-half-up averaging in \texttt{\_remix} combined with pooled full-run regression produced apparent write-back heritability ($h = 0.71$), a steady clonal climb ($+44$ per 100k steps), an 8-lifetime memory threshold, and a linear scaling law ($\text{climb} = 59 h$) that predicted an unseen intermediate condition ($w = 0.25$) within 4\%. Crucially, \emph{reproducing a result on fresh random seeds cannot detect a systematic error shared by every run}, and unit tests checking mass conservation or code determinism will not catch a subtle bias in trait arithmetic.
+
+Five safeguards proved decisive in exposing and resolving both Tierra's rounding bias and the Arena's time-step/crowding artifact:
+\begin{enumerate}
+  \item \textbf{Neutral markers subjected to identical operations:} tracking a physically inert color gene through the exact same mixing and hatching path immediately flags non-selective numerical drift when the neutral marker climbs alongside the selected trait (Fig.~\ref{fig:audit}a).
+  \item \textbf{Within-time-window parent--offspring regression:} detrending within narrow time bins separates genuine local parent--offspring resemblance from dish-wide temporal trends (Fig.~\ref{fig:audit}b).
+  \item \textbf{Alternative numerical implementations:} swapping integer round-half-up for round-half-to-even or stochastic rounding---and checking time-step convergence ($\Delta t = 1/30, 1/60, 1/120$ s)---tests sensitivity to discretization.
+  \item \textbf{Independent simulation engines:} docking the same scientific claim across a discrete lattice and a continuous-particle engine \cite{axtell1996} exposed both artifacts after internal replications had passed.
+  \item \textbf{Trait conservation alongside mass conservation:} verifying that unbiased mixing preserves the mean of a neutral trait is as essential as verifying exact particle-count conservation.
+\end{enumerate}
+
+\subsection{Physical asymmetry, biological scope, and limitations}
+
+\textbf{Why passive cell recycling fails while active contact succeeds.} The qualitative convergence across both simulators points to a simple physical asymmetry in kinematic replication. When a living bot builds a pile, its own body cells are not in the loose pool. Passive write-back therefore relies on indirect spatial inheritance: offspring resemble their builder only if both draw from a persistent local patch of cells shed by the same lineage. Once loose cells diffuse, are pushed by roaming bots, and blend into multi-source piles, that linkage breaks down in both a coarse lattice and a continuous-particle dish, reinforcing earlier negative results on compositional genomes \cite{vasas2010} and blending inheritance \cite{jenkin1867}. Allowing dead bots to dump cells into an undispersed clump produces apparent parent--offspring correlation only because corpses self-rehatch 1-for-1, decoupling reproduction from swimming performance. Active contact transfer bypasses loose-pool mixing because state modification occurs \emph{during assembly}, directly linking a living builder to the pile it constructs.
+
+\textbf{Implications for real biobots and biosafety.} Real xenobots have no demonstrated high-fidelity inheritance channel today, even though the Levin and Bongard groups have shown that xenobot cells can record readable molecular memory \cite{blackiston2021} and that somatic tissues can retain persistent, reprogrammable bioelectric and anatomical states across regeneration (as in two-headed planaria \cite{durant2017,levin2021}). The absence of demonstrated high-fidelity transmission of parental traits may limit cumulative Darwinian evolution through the observed kinematic reproductive process. Our models highlight two distinct barriers under these abstractions. First, even if dissociated cells retained states after a bot disassembled, passive recycling into a mixed dish did not yield selectable heredity in either simulator; active contact transfer during assembly was sufficient under the modeled conditions (though other containment or developmental mechanisms could also suffice). Second, even with faithful organism-level heredity, selection on a bounded kinematic trait quickly exhausts standing variation and plateaus unless traits have open-ended payoffs (U3) or ecological interactions create frequency-dependent niches \cite{stock2024}.
+
+\textbf{Distributed ancestry and collective assembly.} Beyond xenobots, the attribution analysis in Table~\ref{tab:attribution} highlights a broader artificial-life question: \emph{how does evolution operate when ancestry is distributed across multiple contributors and no unique organism is adequately described as the parent?} Under local contact transfer, hereditary information persists across collective physical assembly even when the designated builder and last toucher are different bots in three-quarters of births, and both carry independent predictive signal about the offspring. Yet how that directional change partitions between selection and transmission depends strongly on how reproductive credit is assigned. Separating heritable resemblance, directional trait change, and competitive superiority---and formalizing fractional or collective parenthood---offers a natural direction for follow-up theoretical and computational work.
+
+\textbf{Three levels of inheritance and open questions.} This paper addresses two levels of inheritance in simulated kinematic replicators: (1) explicit organism-level genome copying (T0--T9, U1--U4) and (2) emergent organism-level heritability arising from a programmed local contact-transfer rule (Section~\ref{sec:docking}). A deeper third level---\emph{structural or morphological inheritance}, where physical organization, spatial layout, or mechanical geometry itself carries parent-specific information across generations without assigning behavioral values to cells---remains an open research problem.
+
+\textbf{Limitations.} Both simulators are 2D models with fixed lifespans, rule-based pile hatching, and invented cell-state transfer rules; none of these rates has been measured in living cells. Only one kinematic trait (\emph{speed}) experiences natural selection in both dishes (alongside the invented \texttt{skill} gene in U3). Clonal cumulative evolution under contact transfer has been tested in Tierra (with follow-up replication and assays) and remains untested in the continuous-particle Arena. Open-ended innovation---such as frequency-dependent coexistence, niche construction through persistent debris layouts, or multi-cell-type physical composition---remains to be tested.
+
+\section*{Code and data availability}
+
+All simulation code, pre-registered plan documents, follow-up analysis scripts, unit tests, compact experimental summary JSONs, figure-generation code, and the paper source are publicly available at \url{https://github.com/Mind37/kinematic-heredity} (interactive browser simulation and documentation at \url{https://mind37.com/alife/tierra} and \url{https://mind37.com/docs/biobot-tierra}). Both the original round-half-up \texttt{\_remix} implementation (\nolinkurl{src/alife_research/tierra.py}) and the corrected unbiased stochastic rounding patch (\nolinkurl{analysis/tierra_remix_audit.py}) are preserved for full reproducibility. Key source files include \nolinkurl{src/alife_research/tierra.py}, \nolinkurl{tierra_heredity.py}, \nolinkurl{arena.py}, \nolinkurl{arena_c.c}, \nolinkurl{tests/test_arena.py}, \nolinkurl{analysis/tierra_remix_audit.py}, \nolinkurl{analysis/tierra_h4_unbiased.py}, \nolinkurl{analysis/tierra_clone_contact.py}, \nolinkurl{analysis/tierra_clone_contact_followup.py}, \nolinkurl{analysis/tierra_attribution_audit.py}, and \nolinkurl{analysis/arena_probe.py}.
+
+\section*{Acknowledgments}
+
+This work is directly inspired by the foundational biological and computational research of Michael Levin, Josh Bongard, Sam Kriegman, Douglas Blackiston, and their collaborators at Tufts University and the University of Vermont, whose discovery of xenobots, kinematic self-replication, molecular cellular memory, and bioelectric morphogenesis defined the questions modeled here. This paper is an independent computational study by Mind37 and implies no affiliation with or endorsement by those researchers. The software, simulations, audits, and drafting of this paper were carried out with assistance from AI coding assistants (Anthropic Claude and Google Gemini). The author designed the experiments, reviewed all results and code, and takes full responsibility for the work.
+
+\begin{thebibliography}{14}
+\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{2pt}
+
+\bibitem{axtell1996}
+R. Axtell, R. Axelrod, J. M. Epstein and M. D. Cohen, Aligning simulation models: a case study and results, \emph{Comput. Math. Organ. Theory} 1 (1996), 123--141, \url{https://doi.org/10.1007/BF01299065}.
+
+\bibitem{bedau1992}
+M. A. Bedau and N. H. Packard, Measurement of evolutionary activity, teleology, and life, in \emph{Artificial Life II} (C. G. Langton et al., eds.), Santa Fe Institute Studies in the Sciences of Complexity, vol.\ X, Addison-Wesley, 1992, 431--461.
+
+\bibitem{black2020}
+A. J. Black, P. Bourrat and P. B. Rainey, Ecological scaffolding and the evolution of individuality, \emph{Nature Ecol. Evol.} 4 (2020), 426--436, \url{https://doi.org/10.1038/s41559-019-1086-9}.
+
+\bibitem{blackiston2021}
+D. Blackiston, E. Lederer, S. Kriegman, S. Garnier, J. Bongard and M. Levin, A cellular platform for the development of synthetic living machines, \emph{Sci. Robot.} 6 (2021), eabf1571, \url{https://doi.org/10.1126/scirobotics.abf1571}.
+
+\bibitem{durant2017}
+F. Durant, J. Morokuma, C. A. Fields, K. B. Williams, D. S. Adams and M. Levin, Long-term, stochastic editing of regenerative anatomy via targeting endogenous bioelectric gradients, \emph{Biophys. J.} 112 (2017), 2231--2243, \url{https://doi.org/10.1016/j.bpj.2017.04.011}.
+
+\bibitem{jenkin1867}
+F. Jenkin, Review of \emph{The Origin of Species}, \emph{North British Review} 46 (1867), 277--318.
+
+\bibitem{kriegman2020}
+S. Kriegman, D. Blackiston, M. Levin and J. Bongard, A scalable pipeline for designing reconfigurable organisms, \emph{Proc. Natl. Acad. Sci. U.S.A.} 117 (2020), 1853--1859, \url{https://doi.org/10.1073/pnas.1910837117}.
+
+\bibitem{kriegman2021}
+S. Kriegman, D. Blackiston, M. Levin and J. Bongard, Kinematic self-replication in reconfigurable organisms, \emph{Proc. Natl. Acad. Sci. U.S.A.} 118 (2021), e2112672118, \url{https://doi.org/10.1073/pnas.2112672118}.
+
+\bibitem{levin2021}
+M. Levin, Bioelectric signaling: reprogrammable circuits underlying embryogenesis, regeneration, and cancer, \emph{Cell} 184 (2021), 1971--1989, \url{https://doi.org/10.1016/j.cell.2021.02.034}.
+
+\bibitem{price1970}
+G. R. Price, Selection and covariance, \emph{Nature} 227 (1970), 520--521, \url{https://doi.org/10.1038/227520a0}.
+
+\bibitem{ray1991}
+T. S. Ray, An approach to the synthesis of life, in \emph{Artificial Life II} (C. G. Langton et al., eds.), Santa Fe Institute Studies in the Sciences of Complexity, vol.\ X, Addison-Wesley, 1991, 371--408.
+
+\bibitem{segre2000}
+D. Segr\`e, D. Ben-Eli and D. Lancet, Compositional genomes: prebiotic information transfer in mutually catalytic noncovalent assemblies, \emph{Proc. Natl. Acad. Sci. U.S.A.} 97 (2000), 4112--4117, \url{https://doi.org/10.1073/pnas.97.8.4112}.
+
+\bibitem{stock2024}
+M. Stock and T. E. Gorochowski, Open-endedness in synthetic biology: a route to continual innovation for biological design, \emph{Sci. Adv.} 10 (2024), eadi3621, \url{https://doi.org/10.1126/sciadv.adi3621}.
+
+\bibitem{vasas2010}
+V. Vasas, E. Szathm\'ary and M. Santos, Lack of evolvability in self-sustaining autocatalytic networks constrains metabolism-first scenarios for the origin of life, \emph{Proc. Natl. Acad. Sci. U.S.A.} 107 (2010), 1470--1475, \url{https://doi.org/10.1073/pnas.0912628107}.
+
+\end{thebibliography}
+
+\end{document}

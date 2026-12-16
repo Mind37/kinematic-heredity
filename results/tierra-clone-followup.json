@@ -1,0 +1,1059 @@
+{
+  "total_wall_s": 1182.1,
+  "rep_seeds": [
+    1300,
+    1301,
+    1302,
+    1303,
+    1304,
+    1305,
+    1306,
+    1307
+  ],
+  "rep_summary": {
+    "h_spd_full": {
+      "mean": 0.5708,
+      "se": 0.0326,
+      "t": 17.53,
+      "n": 8,
+      "vals": [
+        0.535,
+        0.584,
+        0.626,
+        0.658,
+        0.557,
+        0.458,
+        0.443,
+        0.705
+      ]
+    },
+    "h_spd_bin10k": {
+      "mean": 0.4234,
+      "se": 0.0091,
+      "t": 46.32,
+      "n": 8,
+      "vals": [
+        0.401,
+        0.462,
+        0.452,
+        0.407,
+        0.425,
+        0.408,
+        0.391,
+        0.441
+      ]
+    },
+    "h_col_bin10k": {
+      "mean": 0.4166,
+      "se": 0.0044,
+      "t": 94.53,
+      "n": 8,
+      "vals": [
+        0.411,
+        0.407,
+        0.411,
+        0.439,
+        0.43,
+        0.415,
+        0.419,
+        0.401
+      ]
+    },
+    "spd_climb": {
+      "mean": 15.5288,
+      "se": 2.5367,
+      "t": 6.12,
+      "n": 8,
+      "vals": [
+        15.47,
+        14.4,
+        20.72,
+        24.73,
+        9.09,
+        6.74,
+        8.58,
+        24.5
+      ]
+    },
+    "col_climb": {
+      "mean": 0.4337,
+      "se": 3.3491,
+      "t": 0.13,
+      "n": 8,
+      "vals": [
+        2.34,
+        8.4,
+        -8.24,
+        7.72,
+        -8.0,
+        -9.31,
+        15.76,
+        -5.2
+      ]
+    },
+    "spd_start": {
+      "mean": 62.1625,
+      "se": 2.1362,
+      "t": 29.1,
+      "n": 8,
+      "vals": [
+        61.8,
+        67.6,
+        54.1,
+        58.8,
+        66.4,
+        61.3,
+        71.6,
+        55.7
+      ]
+    },
+    "spd_end": {
+      "mean": 90.475,
+      "se": 4.4559,
+      "t": 20.3,
+      "n": 8,
+      "vals": [
+        94.5,
+        96.4,
+        89.7,
+        113.0,
+        70.4,
+        78.5,
+        88.9,
+        92.4
+      ]
+    },
+    "births": {
+      "mean": 1946.375,
+      "se": 15.9037,
+      "t": 122.39,
+      "n": 8,
+      "vals": [
+        1931.0,
+        1994.0,
+        1985.0,
+        1883.0,
+        1972.0,
+        1988.0,
+        1887.0,
+        1931.0
+      ]
+    },
+    "spd_gain_above_60": {
+      "mean": 30.475,
+      "se": 4.4559,
+      "t": 6.84,
+      "n": 8,
+      "vals": [
+        34.5,
+        36.4,
+        29.7,
+        53.0,
+        10.4,
+        18.5,
+        28.9,
+        32.4
+      ]
+    },
+    "spd_minus_col_climb": {
+      "mean": 15.095,
+      "se": 4.2191,
+      "t": 3.58,
+      "n": 8,
+      "vals": [
+        13.13,
+        6.0,
+        28.96,
+        17.01,
+        17.09,
+        16.05,
+        -7.18,
+        29.7
+      ]
+    }
+  },
+  "rep_results": [
+    {
+      "births": 1931,
+      "spd_climb": 15.47,
+      "col_climb": 2.34,
+      "turn_climb": -17.2,
+      "h_spd_full": 0.535,
+      "h_col_full": 0.525,
+      "h_spd_bin10k": 0.401,
+      "h_col_bin10k": 0.411,
+      "spd_start": 61.8,
+      "spd_end": 94.5,
+      "col_start": 230.7,
+      "col_end": 211.0,
+      "key": "clone-k1.0-rep-s1300",
+      "seed": 1300,
+      "steps": 200000,
+      "wall_s": 714.6,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.5439,
+        "selection_mean": 1.2453,
+        "transmission_mean": -0.7015,
+        "total_sum": 5.439,
+        "selection_sum": 12.453,
+        "transmission_sum": -7.015
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": -0.3373,
+        "selection_mean": -0.5994,
+        "transmission_mean": 0.2621,
+        "total_sum": -3.373,
+        "selection_sum": -5.994,
+        "transmission_sum": 2.621
+      }
+    },
+    {
+      "births": 1994,
+      "spd_climb": 14.4,
+      "col_climb": 8.4,
+      "turn_climb": 5.9,
+      "h_spd_full": 0.584,
+      "h_col_full": 0.459,
+      "h_spd_bin10k": 0.462,
+      "h_col_bin10k": 0.407,
+      "spd_start": 67.6,
+      "spd_end": 96.4,
+      "col_start": 20.6,
+      "col_end": 38.1,
+      "key": "clone-k1.0-rep-s1301",
+      "seed": 1301,
+      "steps": 200000,
+      "wall_s": 697.1,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.4375,
+        "selection_mean": 1.114,
+        "transmission_mean": -0.6765,
+        "total_sum": 4.375,
+        "selection_sum": 11.14,
+        "transmission_sum": -6.765
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": 0.3188,
+        "selection_mean": 0.1526,
+        "transmission_mean": 0.1661,
+        "total_sum": 3.188,
+        "selection_sum": 1.526,
+        "transmission_sum": 1.661
+      }
+    },
+    {
+      "births": 1985,
+      "spd_climb": 20.72,
+      "col_climb": -8.24,
+      "turn_climb": 4.47,
+      "h_spd_full": 0.626,
+      "h_col_full": 0.484,
+      "h_spd_bin10k": 0.452,
+      "h_col_bin10k": 0.411,
+      "spd_start": 54.1,
+      "spd_end": 89.7,
+      "col_start": 136.2,
+      "col_end": 133.5,
+      "key": "clone-k1.0-rep-s1302",
+      "seed": 1302,
+      "steps": 200000,
+      "wall_s": 706.5,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.5256,
+        "selection_mean": 1.8494,
+        "transmission_mean": -1.3238,
+        "total_sum": 5.256,
+        "selection_sum": 18.494,
+        "transmission_sum": -13.238
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": -0.0847,
+        "selection_mean": 0.3132,
+        "transmission_mean": -0.3979,
+        "total_sum": -0.847,
+        "selection_sum": 3.132,
+        "transmission_sum": -3.979
+      }
+    },
+    {
+      "births": 1883,
+      "spd_climb": 24.73,
+      "col_climb": 7.72,
+      "turn_climb": -2.88,
+      "h_spd_full": 0.658,
+      "h_col_full": 0.528,
+      "h_spd_bin10k": 0.407,
+      "h_col_bin10k": 0.439,
+      "spd_start": 58.8,
+      "spd_end": 113.0,
+      "col_start": 180.3,
+      "col_end": 193.6,
+      "key": "clone-k1.0-rep-s1303",
+      "seed": 1303,
+      "steps": 200000,
+      "wall_s": 725.8,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.9169,
+        "selection_mean": 1.0084,
+        "transmission_mean": -0.0916,
+        "total_sum": 9.169,
+        "selection_sum": 10.084,
+        "transmission_sum": -0.916
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": 0.1723,
+        "selection_mean": 0.6665,
+        "transmission_mean": -0.4941,
+        "total_sum": 1.723,
+        "selection_sum": 6.665,
+        "transmission_sum": -4.941
+      }
+    },
+    {
+      "births": 1972,
+      "spd_climb": 9.09,
+      "col_climb": -8.0,
+      "turn_climb": -6.89,
+      "h_spd_full": 0.557,
+      "h_col_full": 0.554,
+      "h_spd_bin10k": 0.425,
+      "h_col_bin10k": 0.43,
+      "spd_start": 66.4,
+      "spd_end": 70.4,
+      "col_start": 56.3,
+      "col_end": 45.7,
+      "key": "clone-k1.0-rep-s1304",
+      "seed": 1304,
+      "steps": 200000,
+      "wall_s": 704.2,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.0136,
+        "selection_mean": 0.1133,
+        "transmission_mean": -0.0998,
+        "total_sum": 0.136,
+        "selection_sum": 1.133,
+        "transmission_sum": -0.998
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": -0.3579,
+        "selection_mean": -0.6267,
+        "transmission_mean": 0.2688,
+        "total_sum": -3.579,
+        "selection_sum": -6.267,
+        "transmission_sum": 2.688
+      }
+    },
+    {
+      "births": 1988,
+      "spd_climb": 6.74,
+      "col_climb": -9.31,
+      "turn_climb": -30.97,
+      "h_spd_full": 0.458,
+      "h_col_full": 0.491,
+      "h_spd_bin10k": 0.408,
+      "h_col_bin10k": 0.415,
+      "spd_start": 61.3,
+      "spd_end": 78.5,
+      "col_start": 237.7,
+      "col_end": 215.2,
+      "key": "clone-k1.0-rep-s1305",
+      "seed": 1305,
+      "steps": 200000,
+      "wall_s": 708.9,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.3193,
+        "selection_mean": 0.8614,
+        "transmission_mean": -0.5421,
+        "total_sum": 3.193,
+        "selection_sum": 8.614,
+        "transmission_sum": -5.421
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": -0.4373,
+        "selection_mean": -0.011,
+        "transmission_mean": -0.4263,
+        "total_sum": -4.373,
+        "selection_sum": -0.11,
+        "transmission_sum": -4.263
+      }
+    },
+    {
+      "births": 1887,
+      "spd_climb": 8.58,
+      "col_climb": 15.76,
+      "turn_climb": -7.5,
+      "h_spd_full": 0.443,
+      "h_col_full": 0.565,
+      "h_spd_bin10k": 0.391,
+      "h_col_bin10k": 0.419,
+      "spd_start": 71.6,
+      "spd_end": 88.9,
+      "col_start": 24.6,
+      "col_end": 63.6,
+      "key": "clone-k1.0-rep-s1306",
+      "seed": 1306,
+      "steps": 200000,
+      "wall_s": 725.3,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.3229,
+        "selection_mean": 1.9108,
+        "transmission_mean": -1.5878,
+        "total_sum": 3.229,
+        "selection_sum": 19.108,
+        "transmission_sum": -15.878
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": 0.5876,
+        "selection_mean": 0.2819,
+        "transmission_mean": 0.3057,
+        "total_sum": 5.876,
+        "selection_sum": 2.819,
+        "transmission_sum": 3.057
+      }
+    },
+    {
+      "births": 1931,
+      "spd_climb": 24.5,
+      "col_climb": -5.2,
+      "turn_climb": -7.66,
+      "h_spd_full": 0.705,
+      "h_col_full": 0.612,
+      "h_spd_bin10k": 0.441,
+      "h_col_bin10k": 0.401,
+      "spd_start": 55.7,
+      "spd_end": 92.4,
+      "col_start": 186.9,
+      "col_end": 188.7,
+      "key": "clone-k1.0-rep-s1307",
+      "seed": 1307,
+      "steps": 200000,
+      "wall_s": 721.8,
+      "price_speed": {
+        "n_cohorts": 10,
+        "total_mean": 0.5986,
+        "selection_mean": 0.5069,
+        "transmission_mean": 0.0917,
+        "total_sum": 5.986,
+        "selection_sum": 5.069,
+        "transmission_sum": 0.917
+      },
+      "price_color": {
+        "n_cohorts": 10,
+        "total_mean": 0.0666,
+        "selection_mean": -0.1076,
+        "transmission_mean": 0.1743,
+        "total_sum": 0.666,
+        "selection_sum": -1.076,
+        "transmission_sum": 1.743
+      }
+    }
+  ],
+  "price_summary": {
+    "orig_speed": {
+      "total": {
+        "mean": 0.3647,
+        "se": 0.099,
+        "t": 3.68,
+        "n": 8,
+        "vals": [
+          0.1168,
+          0.7347,
+          0.4147,
+          0.327,
+          0.1742,
+          0.8318,
+          0.0951,
+          0.2234
+        ]
+      },
+      "selection": {
+        "mean": 0.8679,
+        "se": 0.2295,
+        "t": 3.78,
+        "n": 8,
+        "vals": [
+          0.589,
+          1.8535,
+          -0.1209,
+          0.7326,
+          1.6125,
+          1.2082,
+          0.4611,
+          0.6069
+        ]
+      },
+      "transmission": {
+        "mean": -0.5031,
+        "se": 0.2067,
+        "t": -2.43,
+        "n": 8,
+        "vals": [
+          -0.4721,
+          -1.1188,
+          0.5357,
+          -0.4056,
+          -1.4383,
+          -0.3764,
+          -0.366,
+          -0.3835
+        ]
+      }
+    },
+    "orig_color": {
+      "total": {
+        "mean": 0.0234,
+        "se": 0.1025,
+        "t": 0.23,
+        "n": 8,
+        "vals": [
+          0.1205,
+          -0.4438,
+          0.2369,
+          0.1514,
+          -0.336,
+          0.039,
+          0.4333,
+          -0.0142
+        ]
+      },
+      "selection": {
+        "mean": 0.1046,
+        "se": 0.2132,
+        "t": 0.49,
+        "n": 8,
+        "vals": [
+          0.7337,
+          -0.4696,
+          0.1472,
+          0.8689,
+          0.7162,
+          -0.687,
+          -0.2077,
+          -0.2646
+        ]
+      },
+      "transmission": {
+        "mean": -0.0812,
+        "se": 0.2297,
+        "t": -0.35,
+        "n": 8,
+        "vals": [
+          -0.6132,
+          0.0258,
+          0.0897,
+          -0.7175,
+          -1.0523,
+          0.726,
+          0.6411,
+          0.2505
+        ]
+      }
+    },
+    "rep_speed": {
+      "total": {
+        "mean": 0.4598,
+        "se": 0.0924,
+        "t": 4.98,
+        "n": 8,
+        "vals": [
+          0.5439,
+          0.4375,
+          0.5256,
+          0.9169,
+          0.0136,
+          0.3193,
+          0.3229,
+          0.5986
+        ]
+      },
+      "selection": {
+        "mean": 1.0762,
+        "se": 0.2166,
+        "t": 4.97,
+        "n": 8,
+        "vals": [
+          1.2453,
+          1.114,
+          1.8494,
+          1.0084,
+          0.1133,
+          0.8614,
+          1.9108,
+          0.5069
+        ]
+      },
+      "transmission": {
+        "mean": -0.6164,
+        "se": 0.2115,
+        "t": -2.92,
+        "n": 8,
+        "vals": [
+          -0.7015,
+          -0.6765,
+          -1.3238,
+          -0.0916,
+          -0.0998,
+          -0.5421,
+          -1.5878,
+          0.0917
+        ]
+      }
+    },
+    "rep_color": {
+      "total": {
+        "mean": -0.009,
+        "se": 0.1282,
+        "t": -0.07,
+        "n": 8,
+        "vals": [
+          -0.3373,
+          0.3188,
+          -0.0847,
+          0.1723,
+          -0.3579,
+          -0.4373,
+          0.5876,
+          0.0666
+        ]
+      },
+      "selection": {
+        "mean": 0.0087,
+        "se": 0.1586,
+        "t": 0.05,
+        "n": 8,
+        "vals": [
+          -0.5994,
+          0.1526,
+          0.3132,
+          0.6665,
+          -0.6267,
+          -0.011,
+          0.2819,
+          -0.1076
+        ]
+      },
+      "transmission": {
+        "mean": -0.0177,
+        "se": 0.1249,
+        "t": -0.14,
+        "n": 8,
+        "vals": [
+          0.2621,
+          0.1661,
+          -0.3979,
+          -0.4941,
+          0.2688,
+          -0.4263,
+          0.3057,
+          0.1743
+        ]
+      }
+    }
+  },
+  "assay_summary": {
+    "late-vs-clone": {
+      "late_share": {
+        "mean": 0.4776,
+        "se": 0.0301,
+        "t": 15.87,
+        "n": 16,
+        "vals": [
+          0.5417,
+          0.6,
+          0.5185,
+          0.6522,
+          0.5,
+          0.4444,
+          0.4615,
+          0.4444,
+          0.4737,
+          0.5312,
+          0.3704,
+          0.5217,
+          0.25,
+          0.3939,
+          0.6786,
+          0.2593
+        ]
+      },
+      "excess_over_0.5": {
+        "mean": -0.0224,
+        "se": 0.0301,
+        "t": -0.74,
+        "n": 16,
+        "vals": [
+          0.0417,
+          0.1,
+          0.0185,
+          0.1522,
+          0.0,
+          -0.0556,
+          -0.0385,
+          -0.0556,
+          -0.0263,
+          0.0312,
+          -0.1296,
+          0.0217,
+          -0.25,
+          -0.1061,
+          0.1786,
+          -0.2407
+        ]
+      },
+      "late_builder_share": {
+        "mean": 0.4776,
+        "se": 0.0301,
+        "t": 15.87,
+        "n": 16,
+        "vals": [
+          0.5417,
+          0.6,
+          0.5185,
+          0.6522,
+          0.5,
+          0.4444,
+          0.4615,
+          0.4444,
+          0.4737,
+          0.5312,
+          0.3704,
+          0.5217,
+          0.25,
+          0.3939,
+          0.6786,
+          0.2593
+        ]
+      }
+    },
+    "late-vs-matched": {
+      "late_share": {
+        "mean": 0.5586,
+        "se": 0.0201,
+        "t": 27.73,
+        "n": 8,
+        "vals": [
+          0.5417,
+          0.6071,
+          0.6667,
+          0.5,
+          0.5,
+          0.56,
+          0.5714,
+          0.5217
+        ]
+      },
+      "excess_over_0.5": {
+        "mean": 0.0586,
+        "se": 0.0201,
+        "t": 2.91,
+        "n": 8,
+        "vals": [
+          0.0417,
+          0.1071,
+          0.1667,
+          0.0,
+          0.0,
+          0.06,
+          0.0714,
+          0.0217
+        ]
+      },
+      "late_builder_share": {
+        "mean": 0.5586,
+        "se": 0.0201,
+        "t": 27.73,
+        "n": 8,
+        "vals": [
+          0.5417,
+          0.6071,
+          0.6667,
+          0.5,
+          0.5,
+          0.56,
+          0.5714,
+          0.5217
+        ]
+      }
+    }
+  },
+  "assay_results": [
+    {
+      "key": "late-vs-clone-r0",
+      "assay": "late-vs-clone",
+      "rep": 0,
+      "late_kids": 13,
+      "rival_kids": 11,
+      "late_share": 0.5417,
+      "late_builder_share": 0.5417,
+      "total_births": 403,
+      "wall_s": 156.2
+    },
+    {
+      "key": "late-vs-clone-r1",
+      "assay": "late-vs-clone",
+      "rep": 1,
+      "late_kids": 15,
+      "rival_kids": 10,
+      "late_share": 0.6,
+      "late_builder_share": 0.6,
+      "total_births": 419,
+      "wall_s": 142.1
+    },
+    {
+      "key": "late-vs-clone-r2",
+      "assay": "late-vs-clone",
+      "rep": 2,
+      "late_kids": 14,
+      "rival_kids": 13,
+      "late_share": 0.5185,
+      "late_builder_share": 0.5185,
+      "total_births": 438,
+      "wall_s": 143.2
+    },
+    {
+      "key": "late-vs-clone-r3",
+      "assay": "late-vs-clone",
+      "rep": 3,
+      "late_kids": 15,
+      "rival_kids": 8,
+      "late_share": 0.6522,
+      "late_builder_share": 0.6522,
+      "total_births": 421,
+      "wall_s": 142.7
+    },
+    {
+      "key": "late-vs-clone-r4",
+      "assay": "late-vs-clone",
+      "rep": 4,
+      "late_kids": 13,
+      "rival_kids": 13,
+      "late_share": 0.5,
+      "late_builder_share": 0.5,
+      "total_births": 402,
+      "wall_s": 149.0
+    },
+    {
+      "key": "late-vs-clone-r5",
+      "assay": "late-vs-clone",
+      "rep": 5,
+      "late_kids": 8,
+      "rival_kids": 10,
+      "late_share": 0.4444,
+      "late_builder_share": 0.4444,
+      "total_births": 386,
+      "wall_s": 157.4
+    },
+    {
+      "key": "late-vs-clone-r6",
+      "assay": "late-vs-clone",
+      "rep": 6,
+      "late_kids": 12,
+      "rival_kids": 14,
+      "late_share": 0.4615,
+      "late_builder_share": 0.4615,
+      "total_births": 373,
+      "wall_s": 162.4
+    },
+    {
+      "key": "late-vs-clone-r7",
+      "assay": "late-vs-clone",
+      "rep": 7,
+      "late_kids": 12,
+      "rival_kids": 15,
+      "late_share": 0.4444,
+      "late_builder_share": 0.4444,
+      "total_births": 407,
+      "wall_s": 150.7
+    },
+    {
+      "key": "late-vs-clone-r8",
+      "assay": "late-vs-clone",
+      "rep": 8,
+      "late_kids": 9,
+      "rival_kids": 10,
+      "late_share": 0.4737,
+      "late_builder_share": 0.4737,
+      "total_births": 398,
+      "wall_s": 153.0
+    },
+    {
+      "key": "late-vs-clone-r9",
+      "assay": "late-vs-clone",
+      "rep": 9,
+      "late_kids": 17,
+      "rival_kids": 15,
+      "late_share": 0.5312,
+      "late_builder_share": 0.5312,
+      "total_births": 401,
+      "wall_s": 146.2
+    },
+    {
+      "key": "late-vs-clone-r10",
+      "assay": "late-vs-clone",
+      "rep": 10,
+      "late_kids": 10,
+      "rival_kids": 17,
+      "late_share": 0.3704,
+      "late_builder_share": 0.3704,
+      "total_births": 411,
+      "wall_s": 152.8
+    },
+    {
+      "key": "late-vs-clone-r11",
+      "assay": "late-vs-clone",
+      "rep": 11,
+      "late_kids": 12,
+      "rival_kids": 11,
+      "late_share": 0.5217,
+      "late_builder_share": 0.5217,
+      "total_births": 401,
+      "wall_s": 147.2
+    },
+    {
+      "key": "late-vs-clone-r12",
+      "assay": "late-vs-clone",
+      "rep": 12,
+      "late_kids": 7,
+      "rival_kids": 21,
+      "late_share": 0.25,
+      "late_builder_share": 0.25,
+      "total_births": 382,
+      "wall_s": 156.0
+    },
+    {
+      "key": "late-vs-clone-r13",
+      "assay": "late-vs-clone",
+      "rep": 13,
+      "late_kids": 13,
+      "rival_kids": 20,
+      "late_share": 0.3939,
+      "late_builder_share": 0.3939,
+      "total_births": 411,
+      "wall_s": 147.5
+    },
+    {
+      "key": "late-vs-clone-r14",
+      "assay": "late-vs-clone",
+      "rep": 14,
+      "late_kids": 19,
+      "rival_kids": 9,
+      "late_share": 0.6786,
+      "late_builder_share": 0.6786,
+      "total_births": 407,
+      "wall_s": 149.8
+    },
+    {
+      "key": "late-vs-clone-r15",
+      "assay": "late-vs-clone",
+      "rep": 15,
+      "late_kids": 7,
+      "rival_kids": 20,
+      "late_share": 0.2593,
+      "late_builder_share": 0.2593,
+      "total_births": 421,
+      "wall_s": 148.3
+    },
+    {
+      "key": "late-vs-matched-r0",
+      "assay": "late-vs-matched",
+      "rep": 0,
+      "late_kids": 13,
+      "rival_kids": 11,
+      "late_share": 0.5417,
+      "late_builder_share": 0.5417,
+      "total_births": 424,
+      "wall_s": 149.6
+    },
+    {
+      "key": "late-vs-matched-r1",
+      "assay": "late-vs-matched",
+      "rep": 1,
+      "late_kids": 17,
+      "rival_kids": 11,
+      "late_share": 0.6071,
+      "late_builder_share": 0.6071,
+      "total_births": 425,
+      "wall_s": 148.3
+    },
+    {
+      "key": "late-vs-matched-r2",
+      "assay": "late-vs-matched",
+      "rep": 2,
+      "late_kids": 20,
+      "rival_kids": 10,
+      "late_share": 0.6667,
+      "late_builder_share": 0.6667,
+      "total_births": 428,
+      "wall_s": 147.9
+    },
+    {
+      "key": "late-vs-matched-r3",
+      "assay": "late-vs-matched",
+      "rep": 3,
+      "late_kids": 11,
+      "rival_kids": 11,
+      "late_share": 0.5,
+      "late_builder_share": 0.5,
+      "total_births": 405,
+      "wall_s": 150.7
+    },
+    {
+      "key": "late-vs-matched-r4",
+      "assay": "late-vs-matched",
+      "rep": 4,
+      "late_kids": 14,
+      "rival_kids": 14,
+      "late_share": 0.5,
+      "late_builder_share": 0.5,
+      "total_births": 395,
+      "wall_s": 149.5
+    },
+    {
+      "key": "late-vs-matched-r5",
+      "assay": "late-vs-matched",
+      "rep": 5,
+      "late_kids": 14,
+      "rival_kids": 11,
+      "late_share": 0.56,
+      "late_builder_share": 0.56,
+      "total_births": 393,
+      "wall_s": 145.7
+    },
+    {
+      "key": "late-vs-matched-r6",
+      "assay": "late-vs-matched",
+      "rep": 6,
+      "late_kids": 16,
+      "rival_kids": 12,
+      "late_share": 0.5714,
+      "late_builder_share": 0.5714,
+      "total_births": 402,
+      "wall_s": 145.4
+    },
+    {
+      "key": "late-vs-matched-r7",
+      "assay": "late-vs-matched",
+      "rep": 7,
+      "late_kids": 12,
+      "rival_kids": 11,
+      "late_share": 0.5217,
+      "late_builder_share": 0.5217,
+      "total_births": 404,
+      "wall_s": 143.4
+    }
+  ]
+}
