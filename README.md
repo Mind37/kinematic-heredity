@@ -2,6 +2,11 @@
 
 Bill Parker, Mind37, December 2026.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25306459.svg)](https://doi.org/10.5281/zenodo.25306459)
+
+The Zenodo archive [10.5281/zenodo.25306459](https://doi.org/10.5281/zenodo.25306459) always resolves to the latest
+version.
+
 Interactive experiment and documentation: [mind37.com/alife/tierra](https://mind37.com/alife/tierra) ·
 Paper landing page: [mind37.com/papers/kinematic-heredity](https://mind37.com/papers/kinematic-heredity)
 

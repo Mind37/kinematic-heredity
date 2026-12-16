@@ -7,6 +7,7 @@ authors:
     affiliation: Mind37
 type: software
 license: MIT
+doi: "10.5281/zenodo.25306459"
 repository-code: "https://github.com/Mind37/kinematic-heredity"
 url: "https://mind37.com/papers/kinematic-heredity"
 version: "1.0.0"
